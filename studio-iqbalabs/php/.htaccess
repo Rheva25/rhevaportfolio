@@ -1,0 +1,7 @@
+# Lindungi file konfigurasi dari akses langsung lewat web.
+<Files "studio-db-config.php">
+  Require all denied
+</Files>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

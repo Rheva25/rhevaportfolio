@@ -1,0 +1,96 @@
+/* Dokumen resmi siap cetak (A4). Semua aturan di dalam .dkw */
+body:has(.dkw){background:#E9ECF1}
+.dkw{
+  color-scheme:light;
+  --ink:#0E1726;--mut:#667085;--line:#D9DFE8;--blue:#0085FF;--ok:#12805C;
+  font:400 14px/1.65 var(--font-text),Figtree,system-ui,sans-serif;color:var(--ink);
+  padding:24px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));
+  *{box-sizing:border-box}
+  .dk-bar{max-width:794px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .dk-bar a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#B9C2CF}
+  .dk-bar .pb{min-height:40px;padding:0 18px;border-radius:8px;background:var(--ink);color:#fff;border:0;cursor:pointer;font:inherit;font-weight:600}
+  .dk{position:relative;max-width:794px;margin:0 auto;background:#fff;border-radius:4px;box-shadow:0 12px 32px -16px rgba(10,18,32,.4);padding:44px 52px;min-height:1000px}
+  .dk-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid var(--blue);padding-bottom:12px;margin-bottom:20px}
+  .dk-head img{height:54px;width:auto}
+  .kop{display:flex;flex-direction:column;text-align:right;font-size:12px;color:#475467}
+  .kop b{color:var(--ink);font-size:14px}
+  h2{font-size:17px;text-align:center;letter-spacing:.06em;margin:6px 0 2px}
+  h2.inv{text-align:left;font-size:24px;letter-spacing:.2em}
+  .ctr{text-align:center}
+  p{margin:0 0 10px}
+  .to{margin:0 0 14px}.to-l{margin:12px 0 2px}
+  .warn{background:#FFF3DD;color:#7A4A00;padding:8px 12px;border-radius:8px}
+  .dk-kv{width:auto;border-collapse:collapse;margin:6px 0 10px}.dk-kv td{padding:1px 0;vertical-align:top}.dk-kv td:first-child{padding-right:12px;white-space:nowrap}
+  .dk-tb{width:100%;border-collapse:collapse;margin:12px 0}
+  .dk-tb th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:6px 8px;border-bottom:1px solid var(--ink)}
+  .dk-tb td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.dk-tb td small{display:block;color:var(--mut)}
+  .dk-tb .r,.dk-tb th.r{text-align:right;font-variant-numeric:tabular-nums}
+  .dk-tb .dk-tot td{font-weight:700;border-bottom:0;border-top:1px solid var(--ink)}.dk-tb .dk-sub td{border-bottom:0}
+  .terb{font-size:13px}
+  .lst{margin:4px 0 12px;padding-left:22px}.lst.blank li{border-bottom:1px dotted #98A2B3;height:26px}
+  .dk-meta{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0}.dk-meta span{display:block;color:var(--mut);font-size:11px}
+  .payb{background:#F4F7FB;padding:10px 12px;border-radius:8px}
+  .sigs{display:flex;justify-content:space-between;gap:24px;margin-top:28px}.sigs.one{justify-content:flex-end}
+  .sg{width:230px;text-align:center;display:flex;flex-direction:column}
+  .sg small{color:var(--mut)}.sg .line{height:70px;border-bottom:1px solid var(--ink);margin:6px 0 4px}.sg b{display:block}
+  .dk-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:26px}
+  .stamp.round{width:112px;height:112px;color:var(--ok);opacity:.9;transform:rotate(-12deg);flex:none}
+  .kw dl{display:grid;grid-template-columns:150px 1fr;gap:12px 8px;margin:20px 0}.kw dt{color:var(--mut)}.kw dd{margin:0;border-bottom:1px dotted #667085;padding-bottom:3px}
+  .kw .amt b{font-size:22px;background:#F4F7FB;padding:6px 14px;border-radius:6px}
+  .kw .mat{margin:6px auto;width:64px;height:40px;border:1px dashed #98A2B3;color:#98A2B3;font-size:10px;display:grid;place-items:center}
+  @media(max-width:700px){.dk{padding:24px 18px}.sigs{flex-direction:column}.kw dl{grid-template-columns:1fr}}
+}
+@media print{
+  body:has(.dkw) .ds .top{display:none!important}
+  body:has(.dkw) .ds .shell{padding:0!important}
+  body:has(.dkw){background:#fff!important}
+  .dkw{padding:0!important}
+  .dkw .dk-bar{display:none!important}
+  .dkw .dk{box-shadow:none;border-radius:0;max-width:none;padding:0;min-height:0}
+  @page{size:A4;margin:16mm}
+}
+
+/* Invoice model 4: kartu jumlah */
+.dkw .inv4{
+  .no{font-weight:700;color:var(--mut);margin-bottom:4px}
+  .cards{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:10px}
+  .cards.two{grid-template-columns:1fr 1fr}
+  .cards>div{background:#F4F7FB;border-radius:12px;padding:12px 14px;position:relative;font-size:13px}
+  .cards small{display:block;color:var(--mut)}
+  .cards b{display:block;font-size:17px;line-height:1.35}
+  .cards .big{background:var(--blue);color:#fff;min-height:96px;padding-right:108px;display:flex;flex-direction:column;justify-content:center}
+  .cards .big small{color:#D6EAFF}
+  .cards .big b{font-size:26px;color:#fff}
+  .cards .big .stamp{position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(-12deg);width:78px;height:78px;color:#fff;background:var(--blue);border-radius:50%;opacity:1}
+  @media(max-width:700px){.cards,.cards.two{grid-template-columns:1fr}}
+}
+
+/* Kuitansi model 5: pita biru samping */
+.dkw .dk-kuitansi{padding-left:92px;overflow:hidden}
+.dkw .kw .rib{position:absolute;left:0;top:0;bottom:0;width:48px;background:var(--blue);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center;font-weight:800;letter-spacing:.4em;font-size:15px}
+.dkw .dk-kuitansi .dk-head{margin-left:0}
+.dkw .kw h2.inv{letter-spacing:.04em;font-size:22px}
+@media(max-width:700px){.dkw .dk-kuitansi{padding-left:64px}.dkw .kw .rib{width:32px;font-size:12px}}
+
+/* Blok Tanda Tangan Elektronik (TTE) + QR Code */
+.dkw .sg.has-tte{width:auto;min-width:230px;max-width:290px;align-items:center}
+.dkw .tte-box{display:flex;align-items:center;gap:10px;padding:8px 12px;margin:8px 0 8px;border:1px solid var(--line);border-radius:10px;background:#F8FAFC;text-align:left}
+.dkw .tte-qr{width:64px;height:64px;flex:none;display:block;border-radius:4px}
+.dkw .tte-meta{display:flex;flex-direction:column;gap:2px;font-size:10.5px;line-height:1.35;color:var(--mut)}
+.dkw .tte-lbl{font-weight:700;color:var(--ink)}
+.dkw .tte-dt{color:var(--mut)}
+.dkw .tte-code{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Gaya "catatan" (5 Des 2026): halaman di sekitar dokumen ikut landing dan halaman client.
+   Kertas A4-nya sendiri tetap dokumen resmi (pita biru, stempel, TTE); hanya font dan tombol yang disamakan. ===== */
+body:has(.dkw){background:#F6F3EC radial-gradient(#D3CBB9 1.3px,transparent 1.5px) 0 0/24px 24px}
+.dkw{
+  --ink:#23211D;--mut:#5E574A;--line:#E6DFD1;
+  font-family:var(--font-text),'Figtree',system-ui,sans-serif;
+  .dk-bar a{color:#0050A8;font-weight:600;text-decoration-color:currentColor;text-decoration-thickness:1.5px}
+  .dk-bar .pb{min-height:44px;border-radius:10px;background:#0062C4;font-weight:700;transition:background-color .15s}
+  .dk-bar .pb:hover{background:#004F9E}
+  .dk-bar .pb:focus-visible,.dk-bar a:focus-visible{outline:3px solid #0085FF;outline-offset:2px}
+  .dk{box-shadow:0 1px 2px rgba(50,38,10,.07),0 16px 28px -18px rgba(50,38,10,.42)}
+}
+@media print{body:has(.dkw){background:#fff!important}}

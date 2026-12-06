@@ -1,0 +1,132 @@
+/* Halaman client /p/[token], gaya "catatan" yang sama dengan landing (.lp.lp4). Token warnanya di landing.css.
+   Contoh "Halaman project" di landing (.lp.lp4 .cpv) memakai aturan yang sama persis, jadi keduanya selalu sama.
+   Aturan dasar .lp dan .lp.cp di landing.css tetap jadi pondasi; yang di sini hanya menimpa tampilannya. */
+:is(.lp.cp.cp4,.lp.lp4 .cpv){
+  :focus-visible{outline:3px solid var(--logo);outline-offset:3px}
+  a{color:var(--link)}
+  h1,h2,h3,h4{font-family:var(--text);font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+
+  /* Header */
+  header.top{position:static;background:var(--paper);backdrop-filter:none;border-bottom:1.5px dashed var(--pencil)}
+  .bar{height:auto;min-height:68px;padding-top:12px;padding-bottom:12px;gap:16px}
+  .cpl{border-left:1.5px solid var(--rule);color:var(--pen);font:400 1.25rem/1 var(--hand);padding-left:16px}
+  .lang{gap:2px}
+  .lang button{min-width:44px;height:44px;border-radius:8px;border:0;background:none;font-weight:700;color:var(--sub);font-size:.9375rem}
+  .lang button[aria-pressed="true"]{background:var(--mark);color:var(--ink)}
+
+  /* Judul project */
+  .cpw{max-width:1160px;padding-top:40px;padding-bottom:72px}
+  .cp4-head{margin-bottom:32px}
+  .cp4-head .tag{margin-bottom:12px}
+  .cph{font:700 clamp(2.25rem,5vw,3.5rem)/1.05 var(--hand);letter-spacing:-.01em;max-width:22ch;text-wrap:balance}
+  .url{font-size:.9375rem;color:var(--sub);margin-top:6px;overflow-wrap:anywhere}
+
+  /* Dua kolom: kertas isi di kiri, kartu indeks tahap pekerjaan di kanan */
+  .cp4-grid{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+  .sheet{flex:999 1 560px;min-width:0;background:var(--paper);border:0;border-radius:4px;box-shadow:var(--lift);--pad:clamp(18px,3.5vw,36px);padding:var(--pad);font-size:1.0625rem}
+  .cp4-side{flex:1 1 300px;min-width:0;position:sticky;top:20px;padding:22px 22px 10px;background:var(--paper);border-radius:2px;box-shadow:var(--lift)}
+  .cp4-side::before{content:"";position:absolute;top:-13px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(214,232,255,.85);transform:rotate(2deg);box-shadow:0 1px 2px rgba(50,38,10,.08)}
+  .tlh{font:700 1.625rem/1.1 var(--hand);letter-spacing:0;margin-bottom:18px;padding-bottom:8px;border-bottom:2px solid var(--margin)}
+
+  /* Status */
+  .tag{display:inline-flex;align-items:center;min-height:30px;padding:2px 12px;border-radius:6px;border:0;background:#EDE7DA;color:var(--ink);font-size:.875rem;font-weight:700;white-space:nowrap}
+  .tag.blue{background:var(--sticky-b);color:#123A73}
+  .tag.act{background:var(--sticky);color:var(--ink)}
+  .tag.paid{background:var(--sticky-g);color:#174D33}
+
+  /* Yang terjadi sekarang: kertas tempel. Kuning kalau ada yang perlu kamu lakukan, biru kalau tidak. */
+  .now{position:relative;margin:4px 0 8px;background:var(--sticky-b);border:0;border-radius:2px;padding:22px 22px 18px;gap:8px;box-shadow:var(--lift-s);transform:rotate(-.5deg)}
+  .now.act{background:var(--sticky)}
+  .now::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(255,255,255,.7);transform:rotate(2deg);box-shadow:0 1px 2px rgba(50,38,10,.1)}
+  .sheet>.now:first-child{margin:0 0 28px}
+  .now .nl{font:400 1.125rem/1.2 var(--hand);color:var(--pen)}
+  .now .nt{font:700 clamp(1.5rem,2.8vw,1.875rem)/1.2 var(--hand);color:var(--ink)}
+  .now .ni{color:var(--ink);font-size:1rem}
+  .now .na{margin-top:8px;padding-top:12px;border-top:1.5px dashed rgba(35,33,29,.35);color:var(--ink);font-size:1.0625rem;font-weight:600}
+  .now .na span{font:400 1.0625rem/1.2 var(--hand);color:var(--pen)}
+
+  /* Garis waktu: titik dilingkari pulpen */
+  ol.tlv{margin:0;padding-left:2px}
+  ol.tlv li{padding:0 0 22px 34px;gap:2px}
+  ol.tlv li::before{top:3px;width:20px;height:20px;border:2px solid var(--pen);border-radius:52% 46% 55% 44%/48% 55% 45% 52%;background:var(--paper)}
+  ol.tlv li::after{left:9px;top:27px;width:0;background:none;border-left:2px dashed #C9C0AE}
+  ol.tlv li.d::before{background:var(--pen);border-color:var(--pen)}
+  ol.tlv li.d::after{border-left-style:solid;border-left-color:var(--pen)}
+  ol.tlv li.n::before{background:var(--logo);border-color:var(--pen);box-shadow:0 0 0 4px var(--sticky-b)}
+  ol.tlv li b{font-size:1rem;font-weight:700;color:var(--ink)}
+  ol.tlv li.n b{font-weight:800}
+  ol.tlv li:not(.d):not(.n) b{color:var(--sub);font-weight:600}
+  ol.tlv small{color:var(--sub);font-size:.9375rem}
+  ol.tlv .note{background:var(--soft);border:0;border-radius:4px;color:var(--ink);font-size:.9375rem}
+  ol.tlv .note time,ul.upd time,.dt time{font:400 1rem/1.2 var(--hand);color:var(--pen)}
+  ul.upd li{border-bottom:1px dashed var(--rule)}
+
+  /* Isi di dalam kertas utama */
+  .sheet h4{font:700 1.625rem/1.15 var(--hand);letter-spacing:0;margin:30px 0 8px}
+  .lead2{font-size:1.125rem;color:var(--ink)}
+  /* Tulisan client sendiri: di kertas bergaris, tulisan tangan */
+  blockquote.q{background-color:transparent;background-image:repeating-linear-gradient(transparent 0 31px,var(--lined) 31px 32px);border:0;border-left:4px double var(--margin);border-radius:0;padding:0 0 0 16px;font:400 1.25rem/32px var(--hand);color:var(--ink)}
+  details.more2{margin-top:28px;border-top:1.5px dashed var(--pencil);padding-top:14px}
+  .sheet>.now:first-child+details.more2{margin-top:0;padding-top:0;border-top:0}
+  details.more2>summary{min-height:44px;font-weight:700;font-size:1.125rem}
+  details.more2>summary::before{border-color:var(--pen)}
+
+  /* Proposal: dokumen rapi */
+  .lh.lh2{border-bottom:1.5px solid var(--ink)}
+  .sheet h3.t{font-size:1.75rem;letter-spacing:-.02em}
+  .sm{font-size:.9375rem}
+  td,th{border-bottom:1px solid var(--rule)}
+  th{color:var(--sub)}
+  td small{color:var(--sub);font-size:.875rem}
+  tr.sep td{border-bottom:1.5px solid var(--ink)}
+  tr.tot td{font-weight:800;font-size:1.375rem;letter-spacing:-.02em}
+  ul.plain{list-style:disc}
+  div.act{border-top:1.5px dashed var(--pencil)}
+  /* .tag.act memakai nama yang sama dengan kotak tombol proposal (.act); jangan ikut margin dan garisnya. */
+  .tag.act{display:inline-flex;margin:0;padding:2px 12px;border:0;gap:0}
+
+  /* Tombol dan isian */
+  .btn{min-height:48px;padding:0 22px;border-radius:var(--r);border:0;background:var(--blue);color:#fff;font-weight:700;box-shadow:none;transition:background-color .15s ease-out}
+  .btn:hover{background:var(--blue-h);border-color:transparent}
+  .btn.ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .btn.ghost:hover{background:#FFF6CF}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .tl{color:var(--link);text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:700}
+  .tl:hover{color:var(--ink)}
+  .fl label{color:var(--ink);font-weight:700}
+  .fl input,.fl textarea,.fl select{border:1.5px solid #BDB4A3;border-radius:8px;background:#fff;color:var(--ink);font:400 1.0625rem/1.5 var(--text)}
+  .fl input:focus,.fl textarea:focus,.fl select:focus{outline:3px solid var(--logo);outline-offset:1px;border-color:var(--blue)}
+  .fl ::placeholder{color:#6F685B}
+  .cf.boxed{background:#FBF8F1;border:1.5px dashed #C9C0AE;border-radius:var(--r)}
+  .ok{border:0;border-radius:6px;background:var(--sticky-g);color:#174D33;font-weight:600}
+  .ok.err{background:#FDECEA;color:#8A1F14}
+  .payact{display:flex;flex-direction:column;align-items:flex-end;gap:6px;vertical-align:top}
+  .bank{background:#FBF8F1;border:1.5px dashed #C9C0AE;border-radius:8px;color:var(--ink)}
+  ul.chg li{border-bottom:1px dashed var(--rule)}
+  ol.qa b{color:var(--ink)}
+  .help{margin-top:28px;text-align:left;font:400 1.25rem/1.3 var(--hand);color:var(--pen)}
+
+  @media(max-width:760px){
+    .cpw{padding-top:28px}
+    .cp4-side{position:relative;top:auto}
+    .now{transform:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .btn{transition:none}
+  }
+}
+
+/* Versi kecil di landing: halaman yang sama di dalam bingkai alamat */
+.lp.lp4 .cpv{
+  background-color:var(--desk);background-image:radial-gradient(var(--dot) 1.3px,transparent 1.5px);background-size:24px 24px;
+  .bar{display:flex;align-items:center;min-height:56px;padding:8px 18px;gap:14px}
+  .bar img{height:30px;width:auto}
+  .lang span{display:grid;place-items:center;min-width:40px;height:36px;border-radius:8px;font-weight:700;color:var(--sub);font-size:.875rem}
+  .lang span.on{background:var(--mark);color:var(--ink)}
+  .cpw{padding:28px clamp(16px,3vw,28px) 32px}
+  .cph{font-size:clamp(1.875rem,3.6vw,2.5rem)}
+  .cp4-grid{gap:28px}
+  .sheet{flex-basis:340px;--pad:clamp(16px,2.6vw,24px)}
+  .cp4-side{flex-basis:280px;position:relative;top:auto}
+  .help{font-size:1.125rem;margin-top:22px}
+}

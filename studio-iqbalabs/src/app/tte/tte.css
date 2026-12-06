@@ -1,0 +1,44 @@
+/* Halaman validasi Tanda Tangan Elektronik (/tte dan /tte/[code]), gaya "catatan" yang sama dengan landing.
+   Satu kartu kertas berselotip di atas meja bertitik. Semua aturan di dalam .tte */
+.tte{
+  --ink:#23211D; --sub:#5E574A; --pen:#2450A8; --link:#0050A8; --blue:#0062C4; --blue-h:#004F9E; --logo:#0085FF;
+  --paper:#FFFEFA; --rule:#E6DFD1; --sticky:#FFE98A; --sticky-g:#D3F1DF; --bad:#8A1F14; --badw:#FDECEA;
+  --hand:var(--font-hand),'Kalam',cursive; --text:var(--font-text),'Figtree',system-ui,sans-serif;
+  min-height:100vh;display:grid;place-items:center;padding:48px 16px;
+  background:#F6F3EC radial-gradient(#D3CBB9 1.3px,transparent 1.5px) 0 0/24px 24px;
+  color:var(--ink);font:400 .9375rem/1.6 var(--text);
+  *{box-sizing:border-box}
+  :focus-visible{outline:3px solid var(--logo);outline-offset:2px}
+  a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+  a:hover{color:var(--ink)}
+}
+.tte-card{position:relative;width:100%;max-width:560px;padding:30px 26px 22px;background:var(--paper);border-radius:2px;box-shadow:0 1px 2px rgba(50,38,10,.07),0 16px 28px -18px rgba(50,38,10,.42)}
+.tte-card::before{content:"";position:absolute;top:-13px;left:50%;width:120px;height:28px;margin-left:-60px;background:rgba(255,233,138,.8);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(50,38,10,.08)}
+.tte-card.narrow{max-width:520px}
+.tte-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.tte-top img{height:30px;width:auto;display:block}
+.tte-top span{font:400 1.125rem/1.2 var(--hand);color:var(--pen)}
+.tte h1{margin:0 0 8px;font:700 2rem/1.1 var(--hand);color:var(--ink)}
+.tte-lead{margin:0 0 20px;color:var(--sub)}
+.tte-form{display:grid;gap:12px}
+.tte-form label{font-weight:700;margin-bottom:-6px}
+.tte-form input{width:100%;min-height:48px;padding:12px 14px;border:1.5px solid #BDB4A3;border-radius:8px;background:#fff;color:var(--ink);font:400 .9375rem ui-monospace,SFMono-Regular,Menlo,monospace}
+.tte-form input:focus{border-color:var(--blue)}
+.tte-form button{min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 1rem var(--text);cursor:pointer;transition:background-color .15s}
+.tte-form button:hover{background:var(--blue-h)}
+.tte-res{display:flex;align-items:center;gap:12px;padding:16px 18px;margin-bottom:20px;border-radius:2px;background:var(--sticky-g);color:#174D33;transform:rotate(-.4deg);box-shadow:0 1px 2px rgba(50,38,10,.07),0 8px 16px -10px rgba(50,38,10,.32)}
+.tte-res.bad{background:var(--badw);color:var(--bad)}
+.tte-res i{flex:none;display:grid;place-items:center;width:38px;height:38px;border:2px solid currentColor;border-radius:52% 46% 55% 44%/48% 55% 45% 52%}
+.tte-res b{display:block;font:700 1.375rem/1.2 var(--hand)}
+.tte-res small{display:block;font-size:.875rem}
+.tte-dl{display:grid;grid-template-columns:150px 1fr;gap:10px 12px;margin:0;padding-top:16px;border-top:1.5px dashed rgba(35,33,29,.28)}
+.tte-dl dt{color:var(--sub)}
+.tte-dl dd{margin:0;overflow-wrap:anywhere}
+.tte-dl dd.strong{font-weight:700}
+.tte-dl dd.num{font-weight:800;font-variant-numeric:tabular-nums}
+.tte-dl dd.mono{font:400 .8125rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sub)}
+.tte-tag{display:inline-block;padding:2px 10px;border-radius:6px;font-size:.8125rem;font-weight:700;background:var(--sticky);color:var(--ink)}
+.tte-tag.paid{background:var(--sticky-g);color:#174D33}
+.tte-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px;padding-top:14px;border-top:1.5px dashed rgba(35,33,29,.28);font-size:.875rem}
+@media(max-width:520px){.tte-dl{grid-template-columns:1fr;gap:2px 0}.tte-dl dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.tte-form button{transition:none}}

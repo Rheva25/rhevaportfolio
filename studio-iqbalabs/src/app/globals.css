@@ -1,0 +1,12 @@
+/* Hanya reset dasar Tailwind. Kelas utilitas tidak dipakai, semua gaya ditulis di landing.css dan dash.css. */
+@layer theme, base;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+
+/* Warna dan font dasar. Gaya per bagian ada di landing.css (.lp) dan dash.css (.ds). */
+html { -webkit-text-size-adjust: 100%; }
+html:has(.lp) { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-text),'Figtree', system-ui, -apple-system, "Segoe UI", sans-serif; }
+body:has(.lp) { background: #F6F3EC; }
+body:has(.ds) { background: #F6F3EC; }
+@media (prefers-reduced-motion: reduce) { html:has(.lp) { scroll-behavior: auto; } }
