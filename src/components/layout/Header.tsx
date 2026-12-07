@@ -38,7 +38,11 @@ export async function Header({ locale }: { locale: Locale }) {
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-14 md:h-16 flex items-center justify-between gap-4 md:gap-8">
         <div className="flex items-center gap-3 shrink-0">
           <Link href={`/${locale}`} className="flex items-center gap-2.5 focus:outline-none">
-            <span className="font-bold text-2xl tracking-tight text-foreground uppercase">{siteName}</span>
+            <img
+              src="/iqbalabs-logo.png"
+              alt={siteName}
+              className="h-9 md:h-10 w-auto object-contain"
+            />
             <span className="hidden md:inline-flex bg-muted px-2 py-0.5 rounded-full text-muted-foreground text-xs font-medium font-mono">v1.0.0</span>
           </Link>
         </div>

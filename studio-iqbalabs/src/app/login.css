@@ -12,3 +12,15 @@
 .ds .lgn-card input.cell:focus{border-color:var(--blue)}
 .ds .lgn-card .btn{min-height:48px;font-size:1rem}
 @media(max-width:420px){.ds .lgn-card{padding-left:40px;padding-right:20px}}
+
+/* Keamanan & UI tambahan pada form login */
+.ds .lgn-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.ds .pw-wrap{position:relative;display:flex;align-items:center}
+.ds .pw-wrap input.cell{padding-right:44px;width:100%}
+.ds .pw-eye{position:absolute;right:6px;width:34px;height:34px;border:0;background:transparent;color:#6E675A;border-radius:6px;display:grid;place-items:center;cursor:pointer}
+.ds .pw-eye:hover{color:var(--ink);background:rgba(10,18,32,.05)}
+.ds .pw-eye:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.ds .otp-in{text-align:center;font-size:1.35rem!important;font-weight:700;letter-spacing:.38em;font-variant-numeric:tabular-nums}
+.ds .lgn-2fa-note{margin:0;padding:10px 12px;border-radius:8px;background:#EEF5FF;color:#0B4F99;font-size:.875rem;line-height:1.5}
+.ds .lgn-sec{display:flex;align-items:center;justify-content:center;gap:7px;margin:2px 0 0;font-size:.78rem;color:#6E675A}
+.ds .lgn-sec i{width:7px;height:7px;border-radius:50%;background:#14935F;flex:none}

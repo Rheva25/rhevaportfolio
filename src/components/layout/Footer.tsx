@@ -36,8 +36,14 @@ export async function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="w-full border-t border-border bg-background py-8 md:py-12 mt-auto">
       <div className="max-w-7xl mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-foreground uppercase">{siteName}</span>
+        <div className="flex items-center gap-3">
+          <Link href={`/${locale}`} className="inline-flex items-center focus:outline-none">
+            <img
+              src="/iqbalabs-logo.png"
+              alt={siteName}
+              className="h-7 w-auto object-contain"
+            />
+          </Link>
           <span>&copy; {year} {fullName}.</span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-6">

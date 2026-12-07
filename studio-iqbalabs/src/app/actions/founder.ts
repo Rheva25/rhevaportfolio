@@ -5,7 +5,10 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import type { Milestone, Pricing, Settings } from "@/lib/types";
 import type { Numbering } from "@/lib/numfmt";
-import { COOKIE, SESSION_MAX_AGE, authMode, makeLocalSession, passwordOk, requireFounder, setSessionCookie } from "@/lib/auth";
+import { randomBytes } from "crypto";
+import { COOKIE, SESSION_MAX_AGE, authMode, authSecret, bumpPending2faTries, clearAttempts, clearPending2faCookie, email2faActive, founderOtpEmail, getLockRemainingMs, makeLocalSession, passwordOk, readPending2faCookie, recordFailedAttempt, requireFounder, setPending2faCookie, setSessionCookie } from "@/lib/auth";
+import { generateOtpCode, hashOtp, verifyOtpHash } from "@/lib/otp";
+import { sendEmail } from "@/lib/email";
 import { appUrl } from "@/lib/url";
 import * as ops from "@/lib/ops";
 import { seedSample, clearSample } from "@/lib/sample";
@@ -28,17 +31,82 @@ async function run<T>(fn: () => Promise<T>, message?: string): Promise<Result<T>
 
 // ---------- Login ----------
 
-export async function loginPassword(_: unknown, fd: FormData): Promise<Result> {
+function maskEmail(e: string): string {
+  const [user, dom] = e.split("@");
+  if (!user || !dom) return e;
+  return `${user.slice(0, 2)}${"*".repeat(Math.max(2, user.length - 2))}@${dom}`;
+}
+
+export async function loginPassword(_: unknown, fd: FormData): Promise<Result<{ step?: "email"; maskedEmail?: string }>> {
   if (authMode() !== "password") return { ok: false, error: "Login dengan password tidak aktif" };
-  const ipKey = `login:${await clientIp()}`;
-  if (!allow(ipKey, 8, 15 * 60 * 1000)) return { ok: false, error: "Terlalu banyak percobaan. Coba lagi 15 menit lagi." };
-  if (!passwordOk(String(fd.get("password") ?? ""))) {
-    await new Promise((r) => setTimeout(r, 700));
+  if (String(fd.get("website") ?? "").trim()) {
+    await new Promise((r) => setTimeout(r, 800));
     return { ok: false, error: "Password salah" };
   }
+  const lockMs = await getLockRemainingMs();
+  const ipKey = `login:${await clientIp()}`;
+  if (lockMs > 0 || !allow(ipKey, 8, 15 * 60 * 1000)) {
+    const mins = Math.max(1, Math.ceil((lockMs || 15 * 60 * 1000) / 60000));
+    return { ok: false, error: `Terlalu banyak percobaan. Coba lagi ${mins} menit lagi.` };
+  }
+  if (!passwordOk(String(fd.get("password") ?? ""))) {
+    const res = await recordFailedAttempt();
+    await new Promise((r) => setTimeout(r, 700));
+    return {
+      ok: false,
+      error: res.locked
+        ? `Terlalu banyak percobaan gagal. Dikunci selama ${res.lockMinutes} menit.`
+        : `Password salah (sisa ${res.remainingTries} percobaan)`,
+    };
+  }
   reset(ipKey);
+  await clearAttempts();
+
+  if (email2faActive()) {
+    const to = founderOtpEmail();
+    const code = generateOtpCode();
+    const salt = randomBytes(12).toString("base64url");
+    const otpHash = hashOtp(code, salt, authSecret());
+    await setPending2faCookie(otpHash, salt);
+    const entry = await sendEmail({
+      to,
+      subject: `Kode Masuk Dashboard: ${code}`,
+      text: `Kode verifikasi 2FA untuk masuk ke dashboard Studio Iqbalabs:\n\n${code}\n\nBerlaku selama 5 menit. Jika bukan kamu yang mencoba masuk, segera ganti FOUNDER_PASSWORD.`,
+      kind: "login_otp",
+    });
+    if (entry.status !== "terkirim") {
+      await clearPending2faCookie();
+      return { ok: false, error: "Password benar, tetapi gagal mengirim kode OTP ke email. Cek Resend." };
+    }
+    return { ok: true, data: { step: "email", maskedEmail: maskEmail(to) } };
+  }
+
   await setSessionCookie(makeLocalSession());
   redirect("/dashboard");
+}
+
+export async function verifyEmailOtpAction(_: unknown, fd: FormData): Promise<Result> {
+  if (authMode() !== "password") return { ok: false, error: "Login dengan password tidak aktif" };
+  const pending = await readPending2faCookie();
+  if (!pending) return { ok: false, error: "Sesi verifikasi kedaluwarsa. Masukkan password lagi." };
+  if (pending.tries >= 5) {
+    await clearPending2faCookie();
+    return { ok: false, error: "Terlalu banyak kode salah. Masukkan password lagi." };
+  }
+  const code = String(fd.get("code") ?? "").trim();
+  if (!verifyOtpHash(code, pending.salt, authSecret(), pending.otpHash)) {
+    await bumpPending2faTries(pending);
+    await new Promise((r) => setTimeout(r, 500));
+    const left = Math.max(0, 4 - pending.tries);
+    return { ok: false, error: left > 0 ? `Kode OTP salah (sisa ${left} percobaan)` : "Kode OTP salah. Masukkan password lagi." };
+  }
+  await clearPending2faCookie();
+  await setSessionCookie(makeLocalSession());
+  redirect("/dashboard");
+}
+
+export async function cancel2faAction(): Promise<void> {
+  await clearPending2faCookie();
 }
 
 export async function loginLocal(): Promise<void> {

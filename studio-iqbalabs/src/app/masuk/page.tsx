@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { authMode, isFounder } from "@/lib/auth";
+import { authMode, email2faActive, isFounder, readPending2faCookie } from "@/lib/auth";
 import { loginLocal } from "@/app/actions/founder";
 import { PasswordForm, GoogleLogin } from "@/components/dash/Login";
 import LoginStage from "@/components/dash/LoginStage";
@@ -12,6 +12,8 @@ export const dynamic = "force-dynamic";
 export default async function Masuk() {
   if (await isFounder()) redirect("/dashboard");
   const mode = authMode();
+  const has2fa = email2faActive();
+  const pending2fa = Boolean(await readPending2faCookie());
   return (
     <div className="ds">
       <LoginStage
@@ -25,7 +27,7 @@ export default async function Masuk() {
         <img alt="Iqbalabs" src="/logo.png" width={125} height={40} />
         <h1>Masuk ke dashboard</h1>
         <p className="lgn-hi">lanjut ngerjain project, yuk</p>
-        {mode === "password" ? <PasswordForm /> : null}
+        {mode === "password" ? <PasswordForm has2fa={has2fa} initialPending={pending2fa} /> : null}
         {mode === "firebase" ? (
           <GoogleLogin
             config={{

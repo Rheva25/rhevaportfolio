@@ -44,3 +44,6 @@ next-env.d.ts
 *firebase-adminsdk*.json
 *-firebase-adminsdk-*.json
 rhevaportfolio-*.json
+
+#folder studio-iqbalabs
+/studio-iqbalabs
