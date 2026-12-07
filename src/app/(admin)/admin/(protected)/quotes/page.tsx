@@ -22,7 +22,7 @@ export default async function QuotesPage() {
         </Link>
       </div>
 
-      <div className="bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-hidden">
+      <div className="retromac-panel overflow-hidden">
         {quotes.length === 0 ? (
           <div className="p-12 text-center text-muted-foreground">
             <MessageSquareQuote className="h-12 w-12 mx-auto mb-4 opacity-20" />
@@ -31,11 +31,11 @@ export default async function QuotesPage() {
         ) : (
           <div className="divide-y divide-zinc-800">
             {quotes.map(quote => (
-              <div key={quote.id} className="p-4 flex items-center justify-between hover:bg-zinc-800/30 transition-colors">
+              <div key={quote.id} className="p-4 flex items-center justify-between hover:bg-zinc-100 transition-colors">
                 <div className="space-y-1">
                   <h3 className="font-medium text-foreground">{quote.quote}</h3>
                   <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                    <span className={`px-2 py-0.5 rounded-full ${quote.status === 'Published' ? 'bg-green-500/10 text-green-500' : 'bg-zinc-800'}`}>
+                    <span className={`px-2 py-0.5 rounded-full ${quote.status === 'Published' ? 'bg-green-500/10 text-green-500' : 'bg-zinc-200'}`}>
                       {quote.status}
                     </span>
                     <span>/{quote.slug}</span>

@@ -144,7 +144,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
       <UnsavedChangesWarning isDirty={isDirty} />
       
       {/* Header & Mobile Tabs */}
-      <div className="flex flex-col gap-6 mb-8 border-b border-zinc-800 pb-6">
+      <div className="flex flex-col gap-6 mb-8 border-b border-[#09090B] pb-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
@@ -153,7 +153,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
             </p>
           </div>
           
-          <div className="flex items-center gap-4 fixed bottom-0 left-0 right-0 p-4 bg-background/80 backdrop-blur-md border-t border-zinc-800 sm:relative sm:p-0 sm:bg-transparent sm:border-0 z-40">
+          <div className="flex items-center gap-4 fixed bottom-0 left-0 right-0 p-4 bg-background/80 backdrop-blur-md border-t border-[#09090B] sm:relative sm:p-0 sm:bg-transparent sm:border-0 z-40">
             <Button type="submit" disabled={loading || !isDirty} className="w-full sm:w-auto">
               {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {saveSuccess ? "Saved!" : "Save Changes"}
@@ -162,14 +162,14 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
         </div>
         
         {serverError && (
-          <div className="p-4 rounded-md bg-red-950 border border-red-900 text-red-400">
+          <div className="p-4 rounded-md bg-red-50 border border-red-600 text-red-700">
             {serverError}
           </div>
         )}
 
         <div className="lg:hidden">
           <Select value={activeTab} onValueChange={(v) => setActiveTab(v as TabId)}>
-            <SelectTrigger className="w-full bg-zinc-900/50">
+            <SelectTrigger className="w-full bg-white">
               <SelectValue placeholder="Select section" />
             </SelectTrigger>
             <SelectContent>
@@ -197,8 +197,8 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
                   activeTab === tab.id 
-                    ? 'bg-zinc-800 text-foreground' 
-                    : 'text-muted-foreground hover:bg-zinc-900 hover:text-foreground'
+                    ? 'bg-[#09090B] text-white border-2 border-[#09090B]' 
+                    : 'text-[#09090B] border-2 border-transparent hover:bg-[#09090B] hover:text-white'
                 }`}
               >
                 {tab.icon}
@@ -222,7 +222,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2 md:col-span-2">
                   <Label htmlFor="siteName">Site Name</Label>
-                  <Input id="siteName" {...register("siteName")} className="bg-zinc-900/50" />
+                  <Input id="siteName" {...register("siteName")} className="bg-white" />
                   {errors.siteName && <p className="text-sm text-red-500">{errors.siteName.message}</p>}
                 </div>
                 
@@ -232,23 +232,23 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
 
                 <div className="space-y-2">
                   <Label htmlFor="siteUrl">Canonical Site URL</Label>
-                  <Input id="siteUrl" {...register("siteUrl")} className="bg-zinc-900/50" />
+                  <Input id="siteUrl" {...register("siteUrl")} className="bg-white" />
                   {errors.siteUrl && <p className="text-sm text-red-500">{errors.siteUrl.message}</p>}
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="language">Language</Label>
-                  <Input id="language" {...register("language")} className="bg-zinc-900/50" />
+                  <Input id="language" {...register("language")} className="bg-white" />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="timezone">Timezone</Label>
-                  <Input id="timezone" {...register("timezone")} className="bg-zinc-900/50" />
+                  <Input id="timezone" {...register("timezone")} className="bg-white" />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="dateFormat">Date Format</Label>
-                  <Input id="dateFormat" {...register("dateFormat")} className="bg-zinc-900/50" />
+                  <Input id="dateFormat" {...register("dateFormat")} className="bg-white" />
                 </div>
               </div>
             </section>
@@ -265,7 +265,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="profile.fullName">Full Name</Label>
-                  <Input id="profile.fullName" {...register("profile.fullName")} className="bg-zinc-900/50" />
+                  <Input id="profile.fullName" {...register("profile.fullName")} className="bg-white" />
                 </div>
 
                 <div className="space-y-2 md:col-span-2">
@@ -284,7 +284,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   <LocalizedField register={register} path="profile.longBio" label="Long Editorial Bio (blank line = new paragraph)" multiline rows="h-48" placeholder="Detailed professional background..." />
                 </div>
 
-                <div className="space-y-4 md:col-span-2 pt-6 border-t border-zinc-800">
+                <div className="space-y-4 md:col-span-2 pt-6 border-t border-[#09090B]">
                   <div className="flex items-center justify-between">
                     <Label className="text-base">Core Competencies</Label>
                     <Button type="button" variant="outline" size="sm" onClick={() => appendComp("New Skill")}>
@@ -293,9 +293,9 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {compFields.map((field, index) => (
-                      <div key={field.id} className="flex items-center gap-2 bg-zinc-900/50 border border-zinc-800 rounded-md pl-3 pr-1 py-1">
+                      <div key={field.id} className="flex items-center gap-2 bg-white border-2 border-[#09090B] pl-3 pr-1 py-1">
                         <Input {...register(`profile.coreCompetencies.${index}`)} className="h-6 w-32 bg-transparent border-0 p-0 text-sm focus-visible:ring-0" />
-                        <Button type="button" variant="ghost" size="icon" className="h-5 w-5 text-zinc-500 hover:text-red-400" onClick={() => removeComp(index)}>
+                        <Button type="button" variant="ghost" size="icon" className="h-5 w-5 text-zinc-500 hover:text-red-700" onClick={() => removeComp(index)}>
                           &times;
                         </Button>
                       </div>
@@ -303,7 +303,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </div>
                 </div>
 
-                <div className="space-y-4 md:col-span-2 pt-6 border-t border-zinc-800">
+                <div className="space-y-4 md:col-span-2 pt-6 border-t border-[#09090B]">
                   <div className="flex items-center justify-between">
                     <Label className="text-base">Technical Guarantees</Label>
                     <Button type="button" variant="outline" size="sm" onClick={() => appendTech({ title: { id: "New Guarantee", en: "New Guarantee" }, description: { id: "", en: "" } })}>
@@ -312,8 +312,8 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </div>
                   <div className="space-y-4">
                     {techFields.map((field, index) => (
-                      <div key={field.id} className="space-y-3 bg-zinc-900/30 p-4 rounded-md border border-zinc-800 relative">
-                        <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 h-6 w-6 text-red-400 hover:bg-red-950/30" onClick={() => removeTech(index)}>
+                      <div key={field.id} className="space-y-3 bg-zinc-50 p-4 border-2 border-[#09090B] relative">
+                        <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 h-6 w-6 text-red-700 hover:bg-red-100" onClick={() => removeTech(index)}>
                           <Trash2 className="h-3 w-3" />
                         </Button>
                         <div className="space-y-2 pr-8">
@@ -327,7 +327,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </div>
                 </div>
 
-                <div className="space-y-4 md:col-span-2 pt-6 border-t border-zinc-800">
+                <div className="space-y-4 md:col-span-2 pt-6 border-t border-[#09090B]">
                   <div className="flex items-center justify-between">
                     <Label className="text-base">Career Timeline</Label>
                     <Button type="button" variant="outline" size="sm" onClick={() => appendCareer({ period: "2024 - Present", role: { id: "", en: "" }, organization: { id: "", en: "" }, label: "", isCurrent: false, description: { id: "", en: "" }, stack: [] })}>
@@ -336,18 +336,18 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </div>
                   <div className="space-y-4">
                     {careerFields.map((field, index) => (
-                      <div key={field.id} className="space-y-4 bg-zinc-900/30 p-4 rounded-md border border-zinc-800 relative">
-                        <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 h-6 w-6 text-red-400 hover:bg-red-950/30" onClick={() => removeCareer(index)}>
+                      <div key={field.id} className="space-y-4 bg-zinc-50 p-4 border-2 border-[#09090B] relative">
+                        <Button type="button" variant="ghost" size="icon" className="absolute top-2 right-2 h-6 w-6 text-red-700 hover:bg-red-100" onClick={() => removeCareer(index)}>
                           <Trash2 className="h-3 w-3" />
                         </Button>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pr-8">
                           <div className="space-y-1">
                             <Label className="text-xs text-muted-foreground">Period</Label>
-                            <Input {...register(`profile.careerTimeline.${index}.period`)} className="bg-zinc-900/50 h-8 font-mono text-sm" placeholder="e.g. 2023 - PRESENT" />
+                            <Input {...register(`profile.careerTimeline.${index}.period`)} className="bg-white h-8 font-mono text-sm" placeholder="e.g. 2023 - PRESENT" />
                           </div>
                           <div className="space-y-1">
                             <Label className="text-xs text-muted-foreground">Badge (if not current)</Label>
-                            <Input {...register(`profile.careerTimeline.${index}.label`)} className="bg-zinc-900/50 h-8 font-mono text-sm" placeholder="e.g. Enterprise Services" />
+                            <Input {...register(`profile.careerTimeline.${index}.label`)} className="bg-white h-8 font-mono text-sm" placeholder="e.g. Enterprise Services" />
                           </div>
                           <div className="flex items-center gap-3 pt-5">
                             <Controller
@@ -378,14 +378,14 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </div>
                 </div>
 
-                <div className="space-y-2 md:col-span-2 pt-4 border-t border-zinc-800">
+                <div className="space-y-2 md:col-span-2 pt-4 border-t border-[#09090B]">
                   <Label>Profile Photo Reference</Label>
                   <div className="flex gap-4">
                     <div className="flex-1 space-y-2">
-                      <Input {...register("profile.profilePhoto.url")} placeholder="https://... image URL from Media Library" className="bg-zinc-900/50" />
+                      <Input {...register("profile.profilePhoto.url")} placeholder="https://... image URL from Media Library" className="bg-white" />
                     </div>
                     <div className="flex-1 space-y-2">
-                      <Input {...register("profile.profilePhoto.alt")} placeholder="Alt text" className="bg-zinc-900/50" />
+                      <Input {...register("profile.profilePhoto.alt")} placeholder="Alt text" className="bg-white" />
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">Paste a URL from the Media Library here.</p>
@@ -393,18 +393,18 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                 
                 <div className="space-y-2">
                   <Label htmlFor="profile.location">Location</Label>
-                  <Input id="profile.location" {...register("profile.location")} className="bg-zinc-900/50" />
+                  <Input id="profile.location" {...register("profile.location")} className="bg-white" />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="profile.email">Public Email</Label>
-                  <Input id="profile.email" type="email" {...register("profile.email")} className="bg-zinc-900/50" />
+                  <Input id="profile.email" type="email" {...register("profile.email")} className="bg-white" />
                   {errors.profile?.email && <p className="text-sm text-red-500">{errors.profile.email.message}</p>}
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="profile.phone">Public Phone</Label>
-                  <Input id="profile.phone" {...register("profile.phone")} className="bg-zinc-900/50" />
+                  <Input id="profile.phone" {...register("profile.phone")} className="bg-white" />
                 </div>
               </div>
             </section>
@@ -421,29 +421,29 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="contact.primaryEmail">Primary Email</Label>
-                  <Input id="contact.primaryEmail" type="email" {...register("contact.primaryEmail")} className="bg-zinc-900/50" />
+                  <Input id="contact.primaryEmail" type="email" {...register("contact.primaryEmail")} className="bg-white" />
                   {errors.contact?.primaryEmail && <p className="text-sm text-red-500">{errors.contact.primaryEmail.message}</p>}
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="contact.secondaryEmail">Secondary Email (Optional)</Label>
-                  <Input id="contact.secondaryEmail" type="email" {...register("contact.secondaryEmail")} className="bg-zinc-900/50" />
+                  <Input id="contact.secondaryEmail" type="email" {...register("contact.secondaryEmail")} className="bg-white" />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="contact.whatsapp">WhatsApp Number</Label>
-                  <Input id="contact.whatsapp" {...register("contact.whatsapp")} className="bg-zinc-900/50" placeholder="+1234567890" />
+                  <Input id="contact.whatsapp" {...register("contact.whatsapp")} className="bg-white" placeholder="+1234567890" />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="contact.serviceArea">Service Area</Label>
-                  <Input id="contact.serviceArea" {...register("contact.serviceArea")} className="bg-zinc-900/50" placeholder="e.g. Worldwide, Remote" />
+                  <Input id="contact.serviceArea" {...register("contact.serviceArea")} className="bg-white" placeholder="e.g. Worldwide, Remote" />
                 </div>
 
                 <div className="space-y-2">
                   <Label>Preferred Contact Method</Label>
                   <Select value={watch("contact.preferredContactMethod")} onValueChange={(val) => val && setValue("contact.preferredContactMethod", val, { shouldDirty: true })}>
-                    <SelectTrigger className="bg-zinc-900/50">
+                    <SelectTrigger className="bg-white">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -454,8 +454,8 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </Select>
                 </div>
 
-                <div className="space-y-4 md:col-span-2 pt-4 border-t border-zinc-800">
-                  <div className="flex items-center justify-between bg-zinc-900/30 p-4 rounded-lg border border-zinc-800">
+                <div className="space-y-4 md:col-span-2 pt-4 border-t border-[#09090B]">
+                  <div className="flex items-center justify-between bg-zinc-50 p-4 border-2 border-[#09090B]">
                     <div>
                       <Label className="text-base">Contact Form Enabled</Label>
                       <p className="text-sm text-muted-foreground">Enable the public inquiry form.</p>
@@ -502,25 +502,25 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
 
                 <div className="space-y-2">
                   <Label>Open Graph Image URL</Label>
-                  <Input {...register("seo.ogImage.url")} className="bg-zinc-900/50" placeholder="https://..." />
+                  <Input {...register("seo.ogImage.url")} className="bg-white" placeholder="https://..." />
                 </div>
                 
                 <div className="space-y-2">
                   <Label>Open Graph Image Alt Text</Label>
-                  <Input {...register("seo.ogImage.alt")} className="bg-zinc-900/50" placeholder="Alt text" />
+                  <Input {...register("seo.ogImage.alt")} className="bg-white" placeholder="Alt text" />
                 </div>
                 
                 <div className="space-y-2">
                   <Label>Favicon URL</Label>
-                  <Input {...register("seo.favicon.url")} className="bg-zinc-900/50" placeholder="https://..." />
+                  <Input {...register("seo.favicon.url")} className="bg-white" placeholder="https://..." />
                 </div>
 
                 <div className="space-y-2">
                   <Label>Favicon Alt Text</Label>
-                  <Input {...register("seo.favicon.alt")} className="bg-zinc-900/50" placeholder="Alt text" />
+                  <Input {...register("seo.favicon.alt")} className="bg-white" placeholder="Alt text" />
                 </div>
 
-                <div className="space-y-4 pt-6 border-t border-zinc-800">
+                <div className="space-y-4 pt-6 border-t border-[#09090B]">
                   <div className="flex items-center justify-between">
                     <Label className="text-base">Social Links</Label>
                     <Button type="button" variant="outline" size="sm" onClick={() => appendSocial({ platform: "", url: "" })}>
@@ -530,19 +530,19 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   
                   <div className="space-y-3">
                     {socialFields.length === 0 && (
-                      <p className="text-sm text-muted-foreground italic text-center py-4 bg-zinc-900/20 rounded-md border border-dashed border-zinc-800">No social links configured.</p>
+                      <p className="text-sm text-muted-foreground italic text-center py-4 bg-zinc-50 border-2 border-dashed border-[#09090B]">No social links configured.</p>
                     )}
                     {socialFields.map((field, index) => (
-                      <div key={field.id} className="flex items-start gap-3 bg-zinc-900/30 p-3 rounded-md border border-zinc-800">
+                      <div key={field.id} className="flex items-start gap-3 bg-zinc-50 p-3 border-2 border-[#09090B]">
                         <div className="flex-1 space-y-2">
-                          <Input {...register(`socialLinks.${index}.platform`)} placeholder="Platform (e.g. GitHub, LinkedIn)" className="bg-zinc-900/50 h-8 text-sm" />
+                          <Input {...register(`socialLinks.${index}.platform`)} placeholder="Platform (e.g. GitHub, LinkedIn)" className="bg-white h-8 text-sm" />
                           {errors.socialLinks?.[index]?.platform && <p className="text-xs text-red-500">{errors.socialLinks[index]?.platform?.message}</p>}
                         </div>
                         <div className="flex-[2] space-y-2">
-                          <Input {...register(`socialLinks.${index}.url`)} placeholder="URL" className="bg-zinc-900/50 h-8 text-sm" />
+                          <Input {...register(`socialLinks.${index}.url`)} placeholder="URL" className="bg-white h-8 text-sm" />
                           {errors.socialLinks?.[index]?.url && <p className="text-xs text-red-500">{errors.socialLinks[index]?.url?.message}</p>}
                         </div>
-                        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-red-400 hover:text-red-300 hover:bg-red-950/30 shrink-0" onClick={() => removeSocial(index)}>
+                        <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-red-700 hover:text-red-800 hover:bg-red-100 shrink-0" onClick={() => removeSocial(index)}>
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       </div>
@@ -571,10 +571,10 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                 
                 <div className="space-y-2">
                   {navFields.length === 0 && (
-                    <p className="text-sm text-muted-foreground italic text-center py-4 bg-zinc-900/20 rounded-md border border-dashed border-zinc-800">No navigation items configured.</p>
+                    <p className="text-sm text-muted-foreground italic text-center py-4 bg-zinc-50 border-2 border-dashed border-[#09090B]">No navigation items configured.</p>
                   )}
                   {navFields.map((field, index) => (
-                    <div key={field.id} className="flex items-center gap-3 bg-zinc-900/30 p-2 rounded-md border border-zinc-800">
+                    <div key={field.id} className="flex items-center gap-3 bg-zinc-50 p-2 border-2 border-[#09090B]">
                       <div className="flex flex-col gap-1 shrink-0 px-1">
                         <Button type="button" variant="ghost" size="icon" className="h-5 w-5" onClick={() => index > 0 && moveNav(index, index - 1)} disabled={index === 0}>
                           ▲
@@ -586,10 +586,10 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                       
                       <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 flex-1 items-center">
                         <div className="flex gap-1.5 sm:col-span-2">
-                          <Input {...register(`publicSite.navigation.${index}.label.id`)} placeholder="Label (ID)" className="bg-zinc-900/50 h-8 text-sm flex-1" />
-                          <Input {...register(`publicSite.navigation.${index}.label.en`)} placeholder="Label (EN)" className="bg-zinc-900/50 h-8 text-sm flex-1" />
+                          <Input {...register(`publicSite.navigation.${index}.label.id`)} placeholder="Label (ID)" className="bg-white h-8 text-sm flex-1" />
+                          <Input {...register(`publicSite.navigation.${index}.label.en`)} placeholder="Label (EN)" className="bg-white h-8 text-sm flex-1" />
                         </div>
-                        <Input {...register(`publicSite.navigation.${index}.href`)} placeholder="/path" className="bg-zinc-900/50 h-8 text-sm sm:col-span-2" />
+                        <Input {...register(`publicSite.navigation.${index}.href`)} placeholder="/path" className="bg-white h-8 text-sm sm:col-span-2" />
                         <div className="flex items-center justify-end gap-2">
                           <Label className="text-xs text-muted-foreground">Visible</Label>
                           <Switch 
@@ -599,7 +599,7 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                         </div>
                       </div>
                       
-                      <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-red-400 hover:text-red-300 hover:bg-red-950/30 shrink-0" onClick={() => removeNav(index)}>
+                      <Button type="button" variant="ghost" size="icon" className="h-8 w-8 text-red-700 hover:text-red-800 hover:bg-red-100 shrink-0" onClick={() => removeNav(index)}>
                         <Trash2 className="h-4 w-4" />
                       </Button>
                     </div>
@@ -620,16 +620,16 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 
-                <div className="space-y-4 bg-zinc-900/20 p-5 rounded-lg border border-zinc-800/50">
-                  <h3 className="font-medium text-blue-400">Projects</h3>
+                <div className="space-y-4 retromac-panel p-5">
+                  <h3 className="font-medium text-[#007BFF]">Projects</h3>
                   <div className="space-y-2">
                     <Label>Default Category</Label>
-                    <Input {...register("contentDefaults.project.category")} className="bg-zinc-900/50 h-8" />
+                    <Input {...register("contentDefaults.project.category")} className="bg-white h-8" />
                   </div>
                   <div className="space-y-2">
                     <Label>Default Status</Label>
                     <Select value={watch("contentDefaults.project.status")} onValueChange={(val) => val && setValue("contentDefaults.project.status", val, { shouldDirty: true })}>
-                      <SelectTrigger className="bg-zinc-900/50 h-8">
+                      <SelectTrigger className="bg-white h-8">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -640,20 +640,20 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </div>
                 </div>
 
-                <div className="space-y-4 bg-zinc-900/20 p-5 rounded-lg border border-zinc-800/50">
-                  <h3 className="font-medium text-emerald-400">Apps / Products</h3>
+                <div className="space-y-4 retromac-panel p-5">
+                  <h3 className="font-medium text-emerald-700">Apps / Products</h3>
                   <div className="space-y-2">
                     <Label>Default Category</Label>
-                    <Input {...register("contentDefaults.app.category")} className="bg-zinc-900/50 h-8" />
+                    <Input {...register("contentDefaults.app.category")} className="bg-white h-8" />
                   </div>
                   <div className="space-y-2">
                     <Label>Default Pricing Model</Label>
-                    <Input {...register("contentDefaults.app.pricingModel")} className="bg-zinc-900/50 h-8" />
+                    <Input {...register("contentDefaults.app.pricingModel")} className="bg-white h-8" />
                   </div>
                   <div className="space-y-2">
                     <Label>Default Status</Label>
                     <Select value={watch("contentDefaults.app.status")} onValueChange={(val) => val && setValue("contentDefaults.app.status", val, { shouldDirty: true })}>
-                      <SelectTrigger className="bg-zinc-900/50 h-8">
+                      <SelectTrigger className="bg-white h-8">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -664,21 +664,21 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </div>
                 </div>
 
-                <div className="space-y-4 bg-zinc-900/20 p-5 rounded-lg border border-zinc-800/50 md:col-span-2">
+                <div className="space-y-4 retromac-panel p-5 md:col-span-2">
                   <h3 className="font-medium text-amber-400">Articles</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label>Default Category</Label>
-                      <Input {...register("contentDefaults.article.category")} className="bg-zinc-900/50 h-8" />
+                      <Input {...register("contentDefaults.article.category")} className="bg-white h-8" />
                     </div>
                     <div className="space-y-2">
                       <Label>Default Author Name</Label>
-                      <Input {...register("contentDefaults.article.author")} className="bg-zinc-900/50 h-8" />
+                      <Input {...register("contentDefaults.article.author")} className="bg-white h-8" />
                     </div>
                     <div className="space-y-2 sm:col-span-2">
                       <Label>Default Status</Label>
                       <Select value={watch("contentDefaults.article.status")} onValueChange={(val) => val && setValue("contentDefaults.article.status", val, { shouldDirty: true })}>
-                        <SelectTrigger className="bg-zinc-900/50 h-8">
+                        <SelectTrigger className="bg-white h-8">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -702,15 +702,15 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                 <p className="text-sm text-muted-foreground">Information regarding platform administration.</p>
               </div>
 
-              <div className="bg-zinc-900/30 p-6 rounded-lg border border-zinc-800 space-y-4">
+              <div className="retromac-panel p-6 space-y-4">
                 <div className="flex items-center gap-3 text-emerald-500 mb-4">
                   <ShieldAlert className="h-6 w-6" />
                   <h3 className="text-lg font-medium">Single-Superadmin Architecture</h3>
                 </div>
-                <p className="text-sm text-zinc-400">
-                  This platform is currently configured for a single authoritative superadmin. All administrative actions require verification via Firebase Auth matching the <code className="bg-zinc-800 px-1 py-0.5 rounded text-zinc-300">SUPERADMIN_EMAIL</code> environment variable.
+                <p className="text-sm text-zinc-600">
+                  This platform is currently configured for a single authoritative superadmin. All administrative actions require verification via Firebase Auth matching the <code className="bg-[#09090B] text-white px-1 py-0.5 rounded text-[#09090B]">SUPERADMIN_EMAIL</code> environment variable.
                 </p>
-                <div className="pt-4 border-t border-zinc-800/50">
+                <div className="pt-4 border-t border-[#09090B]">
                   <p className="text-xs text-zinc-500">
                     Roles, permissions matrix, and team management features are intentionally omitted per architectural design.
                   </p>
@@ -727,14 +727,14 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                 <p className="text-sm text-muted-foreground">Destructive actions and global resets.</p>
               </div>
 
-              <div className="border border-red-900/30 bg-red-950/10 rounded-lg p-6 space-y-6">
+              <div className="border border-red-600 bg-red-50 rounded-lg p-6 space-y-6">
                 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h4 className="font-medium text-red-200">Reset Settings</h4>
-                    <p className="text-sm text-red-400/80">Revert all unsaved local changes in this form.</p>
+                    <h4 className="font-medium text-red-800">Reset Settings</h4>
+                    <p className="text-sm text-red-700">Revert all unsaved local changes in this form.</p>
                   </div>
-                  <Button type="button" variant="outline" className="border-red-900/50 text-red-400 hover:bg-red-950/50" onClick={() => {
+                  <Button type="button" variant="outline" className="border-red-600 text-red-700 hover:bg-red-100" onClick={() => {
                     if (confirm("Reset form to last saved values?")) {
                       window.location.reload();
                     }
@@ -743,12 +743,12 @@ export function SettingsForm({ initialData }: SettingsFormProps) {
                   </Button>
                 </div>
 
-                <div className="pt-4 border-t border-red-900/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="pt-4 border-t border-red-600 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h4 className="font-medium text-red-200">Database Reset</h4>
-                    <p className="text-sm text-red-400/80">Destructive global operations are explicitly disabled by architecture.</p>
+                    <h4 className="font-medium text-red-800">Database Reset</h4>
+                    <p className="text-sm text-red-700">Destructive global operations are explicitly disabled by architecture.</p>
                   </div>
-                  <Button type="button" disabled variant="outline" className="border-red-900/20 text-red-400/50">
+                  <Button type="button" disabled variant="outline" className="border-red-600 text-red-600">
                     Unavailable
                   </Button>
                 </div>

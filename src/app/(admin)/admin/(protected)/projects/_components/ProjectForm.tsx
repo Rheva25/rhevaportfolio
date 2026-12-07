@@ -155,7 +155,7 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
       <UnsavedChangesWarning isDirty={isDirty} />
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#09090B] pb-4">
         <div className="flex items-center gap-4">
           <Link href="/admin/projects" className={buttonVariants({ variant: "ghost", size: "icon" })}>
             <ArrowLeft className="h-4 w-4" />
@@ -186,7 +186,7 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
       </div>
 
       {serverError && (
-        <div className="p-4 rounded-md bg-red-950 border border-red-900 text-red-400">
+        <div className="p-4 rounded-md bg-red-50 border border-red-600 text-red-700">
           {serverError}
         </div>
       )}
@@ -195,8 +195,8 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
         {/* Main Content Column */}
         <div className="lg:col-span-2 space-y-8">
           
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Basic Information</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Basic Information</h2>
             
             <div className="space-y-2">
               <Label htmlFor="title">Project Title</Label>
@@ -228,8 +228,8 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Case Study Content</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Case Study Content</h2>
             
             <div className="space-y-2">
               <Label htmlFor="overview">Overview</Label>
@@ -303,12 +303,12 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Media & Gallery</h2>
-            <div className="p-4 bg-zinc-900/50 border border-zinc-800 rounded flex gap-4 items-start text-sm text-zinc-400">
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Media & Gallery</h2>
+            <div className="p-4 bg-zinc-50 border-2 border-[#09090B] flex gap-4 items-start text-sm text-zinc-600">
               <ImageIcon className="h-5 w-5 mt-0.5 text-zinc-500" />
               <div>
-                <strong className="text-zinc-300 block mb-1">Storage Integration Pending</strong>
+                <strong className="text-[#09090B] block mb-1">Storage Integration Pending</strong>
                 Firebase Storage integration will be added in a future batch. For now, you must use absolute URLs to existing hosted images (e.g., https://example.com/image.jpg).
               </div>
             </div>
@@ -323,7 +323,7 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
               <Input {...register("heroImage.alt")} placeholder="Describe the image" />
             </div>
 
-            <div className="space-y-4 mt-6 pt-6 border-t border-zinc-800">
+            <div className="space-y-4 mt-6 pt-6 border-t border-[#09090B]">
               <div className="flex items-center justify-between">
                 <Label>Gallery Images</Label>
                 <Button type="button" variant="outline" size="sm" onClick={() => appendGallery({ url: "", alt: "", caption: "", order: galleryFields.length })}>
@@ -332,12 +332,12 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
               </div>
               <div className="space-y-4">
                 {galleryFields.map((field, index) => (
-                  <div key={field.id} className="p-4 bg-zinc-950 border border-zinc-800 rounded-lg relative">
+                  <div key={field.id} className="p-4 bg-zinc-100 border border-[#09090B] rounded-lg relative">
                     <Button 
                       type="button" 
                       variant="ghost" 
                       size="icon" 
-                      className="absolute top-2 right-2 hover:bg-red-950 hover:text-red-500"
+                      className="absolute top-2 right-2 hover:bg-red-100 hover:text-red-500"
                       onClick={() => removeGallery(index)}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -370,8 +370,8 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
         {/* Sidebar Column */}
         <div className="space-y-8">
           
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Classification</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Classification</h2>
             
             <div className="space-y-2">
               <Label>Visibility</Label>
@@ -432,8 +432,8 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
+          <section className="space-y-4 retromac-panel p-6">
+            <div className="flex items-center justify-between border-b border-[#09090B] pb-2">
               <h2 className="text-lg font-semibold">Links</h2>
               <Button type="button" variant="ghost" size="sm" onClick={() => appendLink({ label: {id:"", en:""}, url: "" })}>
                 <Plus className="h-4 w-4" />
@@ -442,7 +442,7 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
             
             <div className="space-y-4">
               {linkFields.map((field, index) => (
-                <div key={field.id} className="space-y-2 p-3 bg-zinc-950 border border-zinc-800 rounded relative">
+                <div key={field.id} className="space-y-2 p-3 bg-zinc-100 border border-[#09090B] rounded relative">
                   <Button 
                     type="button" 
                     variant="ghost" 
@@ -466,8 +466,8 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Technologies</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Technologies</h2>
             <div className="space-y-2">
               {(watch("technologies") || []).map((tech, index) => (
                 <div key={index} className="flex items-center gap-2">
@@ -488,8 +488,8 @@ export function ProjectForm({ initialData }: ProjectFormProps) {
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">SEO Configuration</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">SEO Configuration</h2>
             
             <div className="space-y-2">
               <Label htmlFor="seoTitle">Meta Title</Label>

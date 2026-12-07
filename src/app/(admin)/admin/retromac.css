@@ -1,4 +1,26 @@
-/* Retro-Mac System 7 x Zine OS styling — scoped strictly to /admin */
+/* Retro-Mac System 7 x Zine OS — Global CMS Design System (scoped strictly to /admin) */
+
+.retromac-admin {
+  --background: #efefef;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #007bff;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #09090b;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --border: #09090b;
+  --input: #09090b;
+  --ring: #007bff;
+  --radius: 0px;
+}
 
 .retromac-desktop {
   background-color: #efefef;
@@ -27,6 +49,12 @@
   box-shadow: 6px 6px 0px #007bff;
 }
 
+.retromac-panel {
+  background-color: #ffffff;
+  border: 2px solid #09090b;
+  box-shadow: 4px 4px 0px #09090b;
+}
+
 .retromac-btn {
   border: 2px solid #09090b;
   box-shadow: 3px 3px 0px #09090b;
@@ -41,4 +69,194 @@
 .retromac-btn:active {
   transform: translate(2px, 2px);
   box-shadow: 0px 0px 0px #09090b;
+}
+
+/* =====================================================================
+   RETRO-MAC UNIVERSAL FORM, INPUT, SELECT, TABLE & BUTTON STYLING
+   Applies cleanly inside the main CMS window without touching Devlog Zen dark mode
+   ===================================================================== */
+
+.retromac-admin main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.retromac-raw),
+.retromac-admin main textarea:not(.retromac-raw),
+.retromac-admin main select:not(.retromac-raw),
+.retromac-admin main [data-slot="input"],
+.retromac-admin main [data-slot="textarea"],
+.retromac-admin main [data-slot="select-trigger"] {
+  border-radius: 0px !important;
+  border: 2px solid #09090b !important;
+  background-color: #ffffff !important;
+  color: #09090b !important;
+  box-shadow: none;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+/* Keep inputs inside dark QUICK_CMD terminal dark */
+.retromac-admin .retromac-window-blue input {
+  border: 0 !important;
+  background-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.retromac-admin main input::placeholder,
+.retromac-admin main textarea::placeholder,
+.retromac-admin main [data-slot="input"]::placeholder,
+.retromac-admin main [data-slot="textarea"]::placeholder {
+  color: #71717a !important;
+}
+
+.retromac-admin main input:not([type="checkbox"]):not([type="radio"]):not(.retromac-raw):focus,
+.retromac-admin main textarea:not(.retromac-raw):focus,
+.retromac-admin main select:not(.retromac-raw):focus,
+.retromac-admin main [data-slot="input"]:focus,
+.retromac-admin main [data-slot="input"]:focus-visible,
+.retromac-admin main [data-slot="textarea"]:focus,
+.retromac-admin main [data-slot="textarea"]:focus-visible,
+.retromac-admin main [data-slot="select-trigger"]:focus,
+.retromac-admin main [data-slot="select-trigger"]:focus-visible {
+  outline: none !important;
+  border-color: #09090b !important;
+  box-shadow: 3px 3px 0px #007bff !important;
+}
+
+.retromac-admin main [data-slot="input"][readonly],
+.retromac-admin main [data-slot="textarea"][readonly],
+.retromac-admin main input[readonly],
+.retromac-admin main textarea[readonly] {
+  background-color: #f4f4f5 !important;
+  color: #27272a !important;
+}
+
+/* Crisp Retro-Mac Labels */
+.retromac-admin main label,
+.retromac-admin main [data-slot="label"] {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #09090b;
+}
+
+/* Retro-Mac Cards & Tabs */
+.retromac-admin main [data-slot="card"] {
+  border-radius: 0px !important;
+  border: 2px solid #09090b !important;
+  box-shadow: 4px 4px 0px #09090b !important;
+  background-color: #ffffff !important;
+  color: #09090b !important;
+}
+
+.retromac-admin main [data-slot="tabs-list"] {
+  border-radius: 0px !important;
+  border: 2px solid #09090b !important;
+  background-color: #f4f4f5 !important;
+  padding: 2px !important;
+}
+
+.retromac-admin main [data-slot="tabs-trigger"] {
+  border-radius: 0px !important;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.retromac-admin main [data-slot="tabs-trigger"][data-active],
+.retromac-admin main [data-slot="tabs-trigger"][aria-selected="true"] {
+  background-color: #09090b !important;
+  color: #ffffff !important;
+}
+
+/* Retro-Mac Tactile Buttons inside main CMS (primary, outline, secondary, destructive) */
+.retromac-admin main [data-slot="button"].bg-primary,
+.retromac-admin main [data-slot="button"].border-border,
+.retromac-admin main [data-slot="button"].bg-secondary,
+.retromac-admin main a.bg-primary,
+.retromac-admin main a.border-border {
+  border-radius: 0px !important;
+  border: 2px solid #09090b !important;
+  box-shadow: 3px 3px 0px #09090b;
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.retromac-admin main [data-slot="button"].bg-primary:hover:not(:disabled),
+.retromac-admin main [data-slot="button"].border-border:hover:not(:disabled),
+.retromac-admin main [data-slot="button"].bg-secondary:hover:not(:disabled),
+.retromac-admin main a.bg-primary:hover,
+.retromac-admin main a.border-border:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #09090b;
+}
+
+.retromac-admin main [data-slot="button"].bg-primary:active:not(:disabled),
+.retromac-admin main [data-slot="button"].border-border:active:not(:disabled),
+.retromac-admin main [data-slot="button"].bg-secondary:active:not(:disabled),
+.retromac-admin main a.bg-primary:active,
+.retromac-admin main a.border-border:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #09090b;
+}
+
+.retromac-admin main [data-slot="button"] {
+  border-radius: 0px !important;
+}
+
+/* Retro-Mac Checkboxes & Switches */
+.retromac-admin main [data-slot="checkbox"] {
+  border-radius: 0px !important;
+  border: 2px solid #09090b !important;
+}
+
+.retromac-admin main [data-slot="switch"] {
+  border: 2px solid #09090b !important;
+}
+
+/* Retro-Mac Finder Tables */
+.retromac-admin main table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.retromac-admin main thead {
+  background-color: #f4f4f5 !important;
+  border-bottom: 2px solid #09090b !important;
+}
+
+.retromac-admin main thead th {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #09090b !important;
+}
+
+.retromac-admin main tbody tr {
+  border-bottom: 1.5px solid #09090b !important;
+  transition: background-color 0.1s ease;
+}
+
+.retromac-admin main tbody tr:hover {
+  background-color: #f4f4f5 !important;
+}
+
+/* Select / Dropdown Popovers in Admin */
+.retromac-admin [data-slot="select-content"],
+.retromac-admin [data-slot="dropdown-menu-content"],
+.retromac-admin [data-slot="dialog-content"] {
+  border-radius: 0px !important;
+  border: 2px solid #09090b !important;
+  box-shadow: 5px 5px 0px #09090b !important;
+  background-color: #ffffff !important;
+  color: #09090b !important;
+}
+
+/* Form Section Sub-Window Styling */
+.retromac-admin main form section {
+  border-radius: 0px !important;
 }

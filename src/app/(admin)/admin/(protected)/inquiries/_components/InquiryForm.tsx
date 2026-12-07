@@ -63,7 +63,7 @@ export function InquiryForm({ initialData }: InquiryFormProps) {
       <UnsavedChangesWarning isDirty={isDirty} />
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#09090B] pb-4">
         <div className="flex items-center gap-4">
           <Link href="/admin/inquiries" className={buttonVariants({ variant: "ghost", size: "icon" })}>
             <ArrowLeft className="h-4 w-4" />
@@ -84,7 +84,7 @@ export function InquiryForm({ initialData }: InquiryFormProps) {
       </div>
 
       {serverError && (
-        <div className="p-4 rounded-md bg-red-950 border border-red-900 text-red-400">
+        <div className="p-4 rounded-md bg-red-50 border border-red-600 text-red-700">
           {serverError}
         </div>
       )}
@@ -93,52 +93,52 @@ export function InquiryForm({ initialData }: InquiryFormProps) {
         {/* Main Content Column */}
         <div className="lg:col-span-2 space-y-8">
           
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Contact Information</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Contact Information</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="name">Name</Label>
-                <Input id="name" {...register("name")} readOnly className="bg-zinc-900/50" />
+                <Input id="name" {...register("name")} readOnly className="bg-white" />
                 {errors.name && <p className="text-sm text-red-500">{errors.name.message}</p>}
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" {...register("email")} readOnly className="bg-zinc-900/50" />
+                <Input id="email" type="email" {...register("email")} readOnly className="bg-white" />
                 {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
               </div>
 
               <div className="space-y-2 md:col-span-2">
                 <Label htmlFor="organization">Organization / Company</Label>
-                <Input id="organization" {...register("organization")} readOnly className="bg-zinc-900/50" />
+                <Input id="organization" {...register("organization")} readOnly className="bg-white" />
                 {errors.organization && <p className="text-sm text-red-500">{errors.organization.message}</p>}
               </div>
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Inquiry Details</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Inquiry Details</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Inquiry Type</Label>
-                <Input value={watch("inquiryType")} readOnly className="bg-zinc-900/50" />
+                <Input value={watch("inquiryType")} readOnly className="bg-white" />
               </div>
 
               <div className="space-y-2">
                 <Label>Project Name / Subject</Label>
-                <Input value={watch("projectName")} readOnly className="bg-zinc-900/50" />
+                <Input value={watch("projectName")} readOnly className="bg-white" />
               </div>
 
               <div className="space-y-2">
                 <Label>Budget Context</Label>
-                <Input value={watch("budgetContext")} readOnly className="bg-zinc-900/50" />
+                <Input value={watch("budgetContext")} readOnly className="bg-white" />
               </div>
 
               <div className="space-y-2">
                 <Label>Timeline</Label>
-                <Input value={watch("timeline")} readOnly className="bg-zinc-900/50" />
+                <Input value={watch("timeline")} readOnly className="bg-white" />
               </div>
 
               <div className="space-y-2 md:col-span-2">
@@ -146,24 +146,24 @@ export function InquiryForm({ initialData }: InquiryFormProps) {
                 <Textarea 
                   value={watch("description")} 
                   readOnly 
-                  className="min-h-[150px] bg-zinc-900/50 resize-none"
+                  className="min-h-[150px] bg-white resize-none"
                 />
               </div>
               
               <div className="space-y-2 md:col-span-2">
                 <Label>Source</Label>
-                <Input value={watch("source")} readOnly className="bg-zinc-900/50" />
+                <Input value={watch("source")} readOnly className="bg-white" />
               </div>
             </div>
           </section>
 
           {watch("attachment") && (
-            <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-              <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Attachment</h2>
-              <div className="p-4 bg-zinc-900/50 border border-zinc-800 rounded flex gap-4 items-start text-sm">
+            <section className="space-y-4 retromac-panel p-6">
+              <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Attachment</h2>
+              <div className="p-4 bg-zinc-50 border-2 border-[#09090B] flex gap-4 items-start text-sm">
                 <Paperclip className="h-5 w-5 mt-0.5 text-zinc-500" />
                 <div>
-                  <strong className="text-zinc-300 block mb-1">{watch("attachment.name")}</strong>
+                  <strong className="text-[#09090B] block mb-1">{watch("attachment.name")}</strong>
                   <span className="text-zinc-500 mr-4">Type: {watch("attachment.type")}</span>
                   <span className="text-zinc-500">Size: {Math.round((watch("attachment.size") || 0) / 1024)} KB</span>
                   <div className="mt-2 text-xs text-amber-500/80">
@@ -179,8 +179,8 @@ export function InquiryForm({ initialData }: InquiryFormProps) {
         {/* Sidebar Column */}
         <div className="space-y-8">
           
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Management</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Management</h2>
             
             <div className="space-y-2">
               <Label>Status</Label>
@@ -203,13 +203,13 @@ export function InquiryForm({ initialData }: InquiryFormProps) {
             </div>
             
             {watch("status") === "Converted" && (
-              <div className="p-3 bg-emerald-950/30 border border-emerald-900/50 rounded-md text-xs text-emerald-400">
+              <div className="p-3 bg-emerald-50 border border-emerald-700 rounded-md text-xs text-emerald-700">
                 <strong>Converted:</strong> This inquiry has become an active engagement.
               </div>
             )}
             
             {watch("status") === "Closed" && (
-              <div className="p-3 bg-zinc-900 border border-zinc-800 rounded-md text-xs text-zinc-400">
+              <div className="p-3 bg-zinc-100 border border-[#09090B] rounded-md text-xs text-zinc-600">
                 <strong>Closed:</strong> This inquiry requires no further action.
               </div>
             )}

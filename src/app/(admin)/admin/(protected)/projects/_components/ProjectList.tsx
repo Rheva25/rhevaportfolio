@@ -34,12 +34,12 @@ export function ProjectList({ projects, error }: { projects: Project[]; error?: 
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-center bg-red-950/20 border border-red-900/50 rounded-lg">
-        <div className="bg-red-900/20 p-4 rounded-full mb-4">
+      <div className="flex flex-col items-center justify-center py-20 text-center bg-red-50 border border-2 border-red-600 rounded-lg">
+        <div className="bg-red-100 p-4 rounded-full mb-4">
           <FolderKanban className="h-8 w-8 text-red-500" />
         </div>
-        <h3 className="text-xl font-semibold text-red-400 mb-2">Database Connection Failed</h3>
-        <p className="text-red-400/80 max-w-md mx-auto mb-6">
+        <h3 className="text-xl font-semibold text-red-700 mb-2">Database Connection Failed</h3>
+        <p className="text-red-700 max-w-md mx-auto mb-6">
           {error}
         </p>
       </div>
@@ -100,7 +100,7 @@ export function ProjectList({ projects, error }: { projects: Project[]; error?: 
           <Input
             type="search"
             placeholder="Search projects..."
-            className="pl-8 bg-zinc-900/50 border-zinc-800 focus-visible:ring-zinc-700"
+            className="pl-8 bg-zinc-50 border-[#09090B] focus-visible:ring-zinc-700"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -109,9 +109,9 @@ export function ProjectList({ projects, error }: { projects: Project[]; error?: 
 
       {/* Table / Empty State */}
       {projects.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center bg-zinc-900/30 border border-dashed border-zinc-800 rounded-lg">
+        <div className="flex flex-col items-center justify-center py-20 text-center bg-zinc-50 border-2 border-dashed border-[#09090B]">
           <FolderKanban className="h-10 w-10 text-zinc-600 mb-4" />
-          <h3 className="text-lg font-medium text-zinc-300 mb-1">No projects found</h3>
+          <h3 className="text-lg font-medium text-[#09090B] mb-1">No projects found</h3>
           <p className="text-zinc-500 mb-6 max-w-sm">
             Get started by creating your first project for the portfolio.
           </p>
@@ -121,7 +121,7 @@ export function ProjectList({ projects, error }: { projects: Project[]; error?: 
           </Link>
         </div>
       ) : (
-        <div className="rounded-md border bg-card">
+        <div className="retromac-panel">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead className="text-xs text-muted-foreground bg-muted/50 border-b">
@@ -146,7 +146,7 @@ export function ProjectList({ projects, error }: { projects: Project[]; error?: 
                       {project.category}
                     </td>
                     <td className="p-4 align-middle">
-                      <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-zinc-800 text-zinc-300">
+                      <div className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-zinc-200 text-[#09090B]">
                         {project.status}
                       </div>
                     </td>
@@ -182,7 +182,7 @@ export function ProjectList({ projects, error }: { projects: Project[]; error?: 
                           <DropdownMenuSeparator />
                           <DropdownMenuItem 
                             onClick={() => handleDelete(project.id)}
-                            className="text-red-600 focus:text-red-600 focus:bg-red-100 dark:focus:bg-red-950 cursor-pointer"
+                            className="text-red-600 focus:text-red-600 focus:bg-red-100 dark:focus:bg-red-50 cursor-pointer"
                           >
                             <Trash2 className="mr-2 h-4 w-4" />
                             Delete

@@ -615,7 +615,7 @@ export function DevlogForm({ initialData }: DevlogFormProps) {
                     {...titleRegister}
                     rows={1}
                     placeholder="Title of your reflection..."
-                    className="w-full bg-transparent border-0 outline-none focus:outline-none focus:ring-0 px-0 text-3xl sm:text-4xl md:text-5xl font-serif font-medium tracking-tight placeholder:text-muted-foreground/30 text-foreground resize-none leading-tight"
+                    className="retromac-raw w-full bg-transparent border-0 outline-none focus:outline-none focus:ring-0 px-0 text-3xl sm:text-4xl md:text-5xl font-serif font-medium tracking-tight placeholder:text-muted-foreground/30 text-foreground resize-none leading-tight"
                   />
                   {errors.title && (
                     <p className="text-xs text-destructive mt-1">{errors.title.message}</p>
@@ -627,7 +627,7 @@ export function DevlogForm({ initialData }: DevlogFormProps) {
                   <input
                     {...register("excerpt")}
                     placeholder="Add a quiet subtitle, premise, or fleeting thought..."
-                    className="w-full bg-transparent border-0 outline-none focus:outline-none focus:ring-0 px-0 text-base md:text-lg font-sans text-muted-foreground/80 placeholder:text-muted-foreground/30"
+                    className="retromac-raw w-full bg-transparent border-0 outline-none focus:outline-none focus:ring-0 px-0 text-base md:text-lg font-sans text-muted-foreground/80 placeholder:text-muted-foreground/30"
                   />
                 </div>
 
@@ -838,11 +838,11 @@ export function DevlogForm({ initialData }: DevlogFormProps) {
                     viewMode === "preview" ? "max-w-3xl mx-auto" : "lg:sticky lg:top-24 max-h-[85vh] overflow-y-auto pr-2"
                   }`}
                 >
-                  {/* Public-Style Article Card Preview */}
-                  <div className="p-6 md:p-8 rounded-2xl bg-zinc-950/60 border border-border/50 backdrop-blur-md shadow-sm space-y-8">
+                  {/* Public-Style Article Card Preview (Warm Literary Parchment) */}
+                  <div className="p-6 md:p-8 bg-[#F5F1E8] text-[#24221F] border-2 border-[#09090B] shadow-[4px_4px_0px_#09090B] space-y-8">
                     {/* Header info */}
-                    <div className="border-b border-border/40 pb-6 space-y-4">
-                      <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground uppercase tracking-widest">
+                    <div className="border-b border-[#DCD5C9] pb-6 space-y-4">
+                      <div className="flex items-center gap-3 text-xs font-mono text-[#918779] uppercase tracking-widest">
                         <span>{currentCategory}</span>
                         <span>•</span>
                         <span>{new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
@@ -850,12 +850,12 @@ export function DevlogForm({ initialData }: DevlogFormProps) {
                         <span>{readTime} MIN READ</span>
                       </div>
 
-                      <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif text-foreground font-normal tracking-tight leading-tight">
+                      <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif text-[#24221F] font-normal tracking-tight leading-tight">
                         {titleValue || "Untitled Devlog Entry"}
                       </h1>
 
                       {excerptValue && (
-                        <p className="text-muted-foreground font-sans text-base leading-relaxed italic">
+                        <p className="text-[#5C554C] font-sans text-base leading-relaxed italic">
                           {excerptValue}
                         </p>
                       )}
@@ -863,12 +863,12 @@ export function DevlogForm({ initialData }: DevlogFormProps) {
 
                     {/* Featured Quote Preview */}
                     {featuredQuote && (
-                      <div className="p-6 rounded-xl bg-muted/30 border-y border-border/40 text-center space-y-3">
-                        <blockquote className="font-serif text-xl md:text-2xl text-foreground/90 italic tracking-tight">
+                      <div className="p-6 bg-[#EBE5DA]/70 border-y border-[#DCD5C9] text-center space-y-3">
+                        <blockquote className="font-serif text-xl md:text-2xl text-[#24221F] italic tracking-tight">
                           "{featuredQuote}"
                         </blockquote>
                         {quoteAttribution && (
-                          <cite className="block text-xs font-mono text-muted-foreground uppercase tracking-wider not-italic">
+                          <cite className="block text-xs font-mono text-[#918779] uppercase tracking-wider not-italic">
                             — {quoteAttribution}
                           </cite>
                         )}
@@ -876,7 +876,7 @@ export function DevlogForm({ initialData }: DevlogFormProps) {
                     )}
 
                     {/* Rendered Markdown Body */}
-                    <article className="prose prose-invert prose-zinc max-w-none prose-headings:font-serif prose-headings:font-normal prose-p:leading-relaxed prose-pre:bg-zinc-900 prose-pre:border prose-pre:border-border/40 font-serif text-foreground/90 text-base md:text-lg leading-[1.8]">
+                    <article className="prose max-w-none prose-headings:font-serif prose-headings:font-normal prose-headings:text-[#24221F] prose-p:text-[#24221F]/90 prose-p:leading-relaxed prose-pre:bg-[#24221F] prose-pre:text-[#F5F1E8] font-serif text-[#24221F]/90 text-base md:text-lg leading-[1.8]">
                       {contentMarkdown ? (
                         <ReactMarkdown
                           components={{
@@ -1112,7 +1112,7 @@ export function DevlogForm({ initialData }: DevlogFormProps) {
                       }
                     }}
                     placeholder={currentTags.length === 0 ? "Type tag & Enter..." : "+ tag"}
-                    className="bg-transparent border-0 outline-none text-xs font-mono placeholder:text-muted-foreground/50 w-24 flex-1 p-0.5"
+                    className="retromac-raw bg-transparent border-0 outline-none text-xs font-mono placeholder:text-muted-foreground/50 w-24 flex-1 p-0.5"
                   />
                 </div>
 

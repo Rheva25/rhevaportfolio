@@ -16,20 +16,30 @@ export default async function AdminLayout({
     } else {
       // Authenticated but not authorized (wrong email)
       return (
-        <div className="min-h-screen flex items-center justify-center bg-zinc-950 text-zinc-300 p-4">
-          <div className="max-w-md w-full bg-zinc-900 border border-red-900/50 rounded-lg p-6 shadow-xl text-center space-y-6">
-            <h1 className="text-xl font-bold text-red-500">Access Denied</h1>
-            <p className="text-sm">
-              Your Google account ({user.email}) is authenticated, but it is not authorized to access the Rheva Developer Platform administration area.
-            </p>
-            <form action="/api/auth/logout" method="POST">
-              <button 
-                type="submit"
-                className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2"
-              >
-                Sign Out
-              </button>
-            </form>
+        <div className="min-h-screen retromac-desktop flex items-center justify-center p-4 text-[#09090B]">
+          <div className="max-w-md w-full retromac-window">
+            <div className="border-b-2 border-[#09090B] px-3 py-1.5 flex items-center gap-2 bg-white">
+              <span className="w-3 h-3 border-2 border-[#09090B] inline-block" />
+              <div className="flex-1 h-2.5 retromac-stripes" />
+              <span className="font-mono text-[10px] font-black text-red-600 px-1.5 bg-white">
+                ACCESS_DENIED.ERR
+              </span>
+              <div className="flex-1 h-2.5 retromac-stripes" />
+            </div>
+            <div className="p-6 text-center space-y-5">
+              <h1 className="text-xl font-black uppercase text-red-600">Access Denied</h1>
+              <p className="text-xs font-mono text-zinc-600 leading-relaxed">
+                Your Google account ({user.email}) is authenticated, but it is not authorized to access the iqbalabs.id CMS.
+              </p>
+              <form action="/api/auth/logout" method="POST">
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center px-4 py-2 bg-[#09090B] text-white font-mono text-xs font-bold uppercase retromac-btn cursor-pointer"
+                >
+                  Sign Out
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       );

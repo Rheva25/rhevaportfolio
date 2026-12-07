@@ -70,7 +70,7 @@ export function PortfolioForm({ initialData }: PortfolioFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-8">
       {serverError && (
-        <div className="p-4 rounded-md bg-red-950 border border-red-900 text-red-400">
+        <div className="p-4 rounded-md bg-red-50 border-2 border-red-600 text-red-700 font-mono text-xs">
           {serverError}
         </div>
       )}

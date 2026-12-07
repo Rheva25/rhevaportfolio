@@ -47,12 +47,12 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-center bg-red-950/20 border border-red-900/50 rounded-lg">
-        <div className="bg-red-900/20 p-4 rounded-full mb-4">
+      <div className="flex flex-col items-center justify-center py-20 text-center bg-red-50 border border-2 border-red-600 rounded-lg">
+        <div className="bg-red-100 p-4 rounded-full mb-4">
           <ImageIcon className="h-8 w-8 text-red-500" />
         </div>
-        <h3 className="text-xl font-semibold text-red-400 mb-2">Database Connection Failed</h3>
-        <p className="text-red-400/80 max-w-md mx-auto mb-6">
+        <h3 className="text-xl font-semibold text-red-700 mb-2">Database Connection Failed</h3>
+        <p className="text-red-700 max-w-md mx-auto mb-6">
           {error}
         </p>
       </div>
@@ -216,7 +216,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
 
         {/* Upload Dropzone */}
         <div 
-          className="border-2 border-dashed border-zinc-800 bg-zinc-900/30 rounded-lg p-8 text-center flex flex-col items-center justify-center transition-colors hover:bg-zinc-900/50 hover:border-zinc-700 cursor-pointer relative"
+          className="border-2 border-dashed border-[#09090B] bg-zinc-50 rounded-lg p-8 text-center flex flex-col items-center justify-center transition-colors hover:bg-zinc-100 hover:border-[#09090B] cursor-pointer relative"
           onClick={() => !isUploading && fileInputRef.current?.click()}
         >
           <input 
@@ -231,24 +231,24 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
           {isUploading ? (
             <div className="flex flex-col items-center max-w-sm w-full">
               <Loader2 className="h-10 w-10 text-primary animate-spin mb-4" />
-              <h3 className="text-lg font-medium text-zinc-300 mb-2">Uploading... {Math.round(uploadProgress)}%</h3>
-              <div className="w-full bg-zinc-800 rounded-full h-2">
+              <h3 className="text-lg font-medium text-[#09090B] mb-2">Uploading... {Math.round(uploadProgress)}%</h3>
+              <div className="w-full bg-zinc-200 rounded-full h-2">
                 <div className="bg-primary h-2 rounded-full transition-all duration-300" style={{ width: `${uploadProgress}%` }}></div>
               </div>
             </div>
           ) : (
             <>
               <Upload className="h-10 w-10 text-zinc-600 mb-4" />
-              <h3 className="text-lg font-medium text-zinc-300 mb-1">Upload Media</h3>
+              <h3 className="text-lg font-medium text-[#09090B] mb-1">Upload Media</h3>
               <p className="text-sm text-zinc-500 mb-4 max-w-sm">
                 Click here to select an image (JPG, PNG, WebP, SVG). Max size 5MB.
               </p>
               
               {uploadError && (
-                <div className="p-3 bg-red-950/40 border border-red-900/50 rounded-md text-sm text-red-500 flex items-start gap-2 max-w-md text-left mt-2">
+                <div className="p-3 bg-red-50 border border-2 border-red-600 rounded-md text-sm text-red-500 flex items-start gap-2 max-w-md text-left mt-2">
                   <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-red-400 mb-1">Upload Failed</strong>
+                    <strong className="block text-red-700 mb-1">Upload Failed</strong>
                     {uploadError}
                   </div>
                 </div>
@@ -264,7 +264,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
             <Input
               type="search"
               placeholder="Search assets by filename, title, or alt text..."
-              className="pl-8 bg-zinc-900/50 border-zinc-800 focus-visible:ring-zinc-700 w-full"
+              className="pl-8 bg-zinc-50 border-[#09090B] focus-visible:ring-zinc-700 w-full"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -272,7 +272,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
           
           <div className="flex w-full sm:w-auto gap-2">
             <Select value={typeFilter} onValueChange={(val) => setTypeFilter(val || "All")}>
-              <SelectTrigger className="w-[140px] bg-zinc-900/50 border-zinc-800">
+              <SelectTrigger className="w-[140px] bg-zinc-50 border-[#09090B]">
                 <SelectValue placeholder="File Type" />
               </SelectTrigger>
               <SelectContent>
@@ -285,7 +285,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
             </Select>
             
             <Select value={sortOrder} onValueChange={(val) => setSortOrder(val || "Newest")}>
-              <SelectTrigger className="w-[140px] bg-zinc-900/50 border-zinc-800">
+              <SelectTrigger className="w-[140px] bg-zinc-50 border-[#09090B]">
                 <SelectValue placeholder="Sort" />
               </SelectTrigger>
               <SelectContent>
@@ -299,17 +299,17 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
 
         {/* Media Grid / Empty State */}
         {mediaAssets.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center bg-zinc-900/30 border border-dashed border-zinc-800 rounded-lg">
+          <div className="flex flex-col items-center justify-center py-20 text-center bg-zinc-50 border-2 border-dashed border-[#09090B]">
             <ImageIcon className="h-10 w-10 text-zinc-600 mb-4" />
-            <h3 className="text-lg font-medium text-zinc-300 mb-1">No media yet.</h3>
+            <h3 className="text-lg font-medium text-[#09090B] mb-1">No media yet.</h3>
             <p className="text-zinc-500 mb-6 max-w-sm">
               Upload your first asset to get started.
             </p>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center bg-zinc-900/30 border border-dashed border-zinc-800 rounded-lg">
+          <div className="flex flex-col items-center justify-center py-20 text-center bg-zinc-50 border-2 border-dashed border-[#09090B]">
             <Search className="h-10 w-10 text-zinc-600 mb-4" />
-            <h3 className="text-lg font-medium text-zinc-300 mb-1">No matches found</h3>
+            <h3 className="text-lg font-medium text-[#09090B] mb-1">No matches found</h3>
             <p className="text-zinc-500 max-w-sm">
               No media matches your current filters.
             </p>
@@ -323,11 +323,11 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
                 className={`group relative aspect-square rounded-lg border overflow-hidden cursor-pointer transition-all ${
                   selectedAsset?.id === asset.id 
                     ? 'border-blue-500 ring-1 ring-blue-500' 
-                    : 'border-zinc-800 hover:border-zinc-600'
+                    : 'border-[#09090B] hover:border-[#09090B]'
                 }`}
               >
                 {/* Image Preview */}
-                <div className="absolute inset-0 bg-zinc-900 flex items-center justify-center p-4">
+                <div className="absolute inset-0 bg-zinc-100 flex items-center justify-center p-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
                     src={asset.downloadURL} 
@@ -339,7 +339,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
                 {/* Meta Overlay */}
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-3 pt-8 opacity-0 group-hover:opacity-100 transition-opacity">
                   <div className="text-xs font-medium text-white truncate">{asset.fileName}</div>
-                  <div className="text-[10px] text-zinc-300 mt-0.5">
+                  <div className="text-[10px] text-[#09090B] mt-0.5">
                     {asset.mimeType.split('/')[1]?.toUpperCase()} • {Math.round(asset.fileSize / 1024)} KB
                   </div>
                 </div>
@@ -351,9 +351,9 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
 
       {/* Asset Inspector (Sidebar / Sheet) */}
       {isInspectorOpen && selectedAsset && (
-        <div className="lg:w-[380px] shrink-0 border border-zinc-800 rounded-lg bg-card overflow-hidden flex flex-col fixed inset-0 z-50 lg:relative lg:inset-auto lg:z-auto">
+        <div className="lg:w-[380px] shrink-0 border border-[#09090B] rounded-lg bg-card overflow-hidden flex flex-col fixed inset-0 z-50 lg:relative lg:inset-auto lg:z-auto">
           
-          <div className="flex items-center justify-between p-4 border-b border-zinc-800 bg-muted/30">
+          <div className="flex items-center justify-between p-4 border-b border-[#09090B] bg-muted/30">
             <h3 className="font-semibold">Asset Inspector</h3>
             <Button variant="ghost" size="icon" className="h-8 w-8" onClick={closeInspector}>
               <X className="h-4 w-4" />
@@ -363,7 +363,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
           <div className="overflow-y-auto flex-1 p-4 space-y-6">
             
             {/* Preview Image */}
-            <div className="aspect-video bg-zinc-950 rounded-md border border-zinc-800 flex items-center justify-center overflow-hidden p-2">
+            <div className="aspect-video bg-zinc-100 rounded-md border border-[#09090B] flex items-center justify-center overflow-hidden p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
                 src={selectedAsset.downloadURL} 
@@ -374,20 +374,20 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
 
             {/* File Info */}
             <div className="space-y-3 text-sm">
-              <div className="flex justify-between border-b border-zinc-800 pb-2">
+              <div className="flex justify-between border-b border-[#09090B] pb-2">
                 <span className="text-muted-foreground">Filename</span>
                 <span className="truncate max-w-[200px] font-mono text-xs">{selectedAsset.fileName}</span>
               </div>
-              <div className="flex justify-between border-b border-zinc-800 pb-2">
+              <div className="flex justify-between border-b border-[#09090B] pb-2">
                 <span className="text-muted-foreground">Type</span>
                 <span>{selectedAsset.mimeType}</span>
               </div>
-              <div className="flex justify-between border-b border-zinc-800 pb-2">
+              <div className="flex justify-between border-b border-[#09090B] pb-2">
                 <span className="text-muted-foreground">Size</span>
                 <span>{Math.round(selectedAsset.fileSize / 1024)} KB</span>
               </div>
               {selectedAsset.width && selectedAsset.height && (
-                <div className="flex justify-between border-b border-zinc-800 pb-2">
+                <div className="flex justify-between border-b border-[#09090B] pb-2">
                   <span className="text-muted-foreground">Dimensions</span>
                   <span>{selectedAsset.width} × {selectedAsset.height} px</span>
                 </div>
@@ -416,7 +416,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
             </div>
             
             {(selectedAsset.usage?.length ?? 0) > 0 && (
-              <div className="p-3 bg-amber-950/20 border border-amber-900/40 rounded-md">
+              <div className="p-3 bg-amber-50 border border-2 border-amber-600 rounded-md">
                 <div className="text-xs font-semibold text-amber-500 mb-1 flex items-center">
                   <Info className="h-3.5 w-3.5 mr-1" />
                   Referenced Asset
@@ -428,7 +428,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
             )}
 
             {/* Metadata Edit Form */}
-            <div className="space-y-4 pt-4 border-t border-zinc-800">
+            <div className="space-y-4 pt-4 border-t border-[#09090B]">
               <h4 className="font-semibold text-sm">Metadata</h4>
               
               <div className="space-y-2">
@@ -440,7 +440,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
                     setInspectorData({...inspectorData, title: e.target.value});
                     setIsDirty(true);
                   }}
-                  className="h-8 text-xs bg-zinc-900/50" 
+                  className="h-8 text-xs bg-zinc-50" 
                 />
               </div>
               
@@ -453,7 +453,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
                     setInspectorData({...inspectorData, altText: e.target.value});
                     setIsDirty(true);
                   }}
-                  className="h-8 text-xs bg-zinc-900/50" 
+                  className="h-8 text-xs bg-zinc-50" 
                   placeholder="Describe the image..."
                 />
               </div>
@@ -467,7 +467,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
                     setInspectorData({...inspectorData, caption: e.target.value});
                     setIsDirty(true);
                   }}
-                  className="h-8 text-xs bg-zinc-900/50" 
+                  className="h-8 text-xs bg-zinc-50" 
                 />
               </div>
 
@@ -480,7 +480,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
                     setInspectorData({...inspectorData, description: e.target.value});
                     setIsDirty(true);
                   }}
-                  className="text-xs min-h-[80px] bg-zinc-900/50 resize-none" 
+                  className="text-xs min-h-[80px] bg-zinc-50 resize-none" 
                 />
               </div>
 
@@ -495,14 +495,14 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
             </div>
 
             {/* Usage Display */}
-            <div className="space-y-3 pt-4 border-t border-zinc-800">
+            <div className="space-y-3 pt-4 border-t border-[#09090B]">
               <h4 className="font-semibold text-sm">Usage ({selectedAsset.usage?.length || 0})</h4>
               
               {selectedAsset.usage && selectedAsset.usage.length > 0 ? (
                 <div className="space-y-2">
                   {selectedAsset.usage.map((u, i) => (
-                    <div key={i} className="text-xs p-2 bg-zinc-900/50 border border-zinc-800 rounded flex items-start gap-2">
-                      <div className="uppercase font-semibold text-[9px] text-zinc-500 bg-zinc-950 px-1 py-0.5 rounded border border-zinc-800 shrink-0 mt-0.5">
+                    <div key={i} className="text-xs p-2 bg-zinc-50 border border-[#09090B] rounded flex items-start gap-2">
+                      <div className="uppercase font-semibold text-[9px] text-zinc-500 bg-zinc-100 px-1 py-0.5 rounded border border-[#09090B] shrink-0 mt-0.5">
                         {u.type}
                       </div>
                       <div className="truncate">
@@ -513,7 +513,7 @@ export function MediaList({ mediaAssets, error }: { mediaAssets: MediaAsset[]; e
                   ))}
                 </div>
               ) : (
-                <div className="text-xs text-muted-foreground p-3 bg-zinc-900/30 border border-zinc-800 border-dashed rounded text-center">
+                <div className="text-xs text-muted-foreground p-3 bg-zinc-50 border border-[#09090B] border-dashed rounded text-center">
                   No active references found.
                 </div>
               )}

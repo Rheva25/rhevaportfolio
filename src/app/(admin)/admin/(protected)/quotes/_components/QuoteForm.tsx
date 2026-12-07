@@ -91,7 +91,7 @@ export function QuoteForm({ initialData }: QuoteFormProps) {
       <UnsavedChangesWarning isDirty={isDirty} />
       
       {error && (
-        <div className="p-4 bg-red-950 border border-red-900 text-red-400 rounded-md">
+        <div className="p-4 bg-red-50 border border-red-600 text-red-700 rounded-md">
           {error}
         </div>
       )}
@@ -105,7 +105,7 @@ export function QuoteForm({ initialData }: QuoteFormProps) {
               id="quote" 
               {...register("quote")} 
               onBlur={handleQuoteBlur}
-              className="bg-zinc-900/50 resize-none h-24 text-lg font-medium" 
+              className="bg-white resize-none h-24 text-lg font-medium" 
               placeholder="e.g. Karena kadang, bug yang paling susah di-debug ada di hati sendiri..."
             />
             {errors.quote && <p className="text-sm text-red-500">{errors.quote.message}</p>}
@@ -118,7 +118,7 @@ export function QuoteForm({ initialData }: QuoteFormProps) {
               <Textarea 
                 id="content"
                 {...register("content")} 
-                className="min-h-[400px] bg-zinc-900/50 font-mono text-sm leading-relaxed"
+                className="min-h-[400px] bg-white font-mono text-sm leading-relaxed"
                 placeholder="Write your developer rants here (Markdown supported)..."
               />
             </div>
@@ -128,11 +128,11 @@ export function QuoteForm({ initialData }: QuoteFormProps) {
         </div>
 
         <div className="space-y-6">
-          <div className="bg-zinc-900/30 p-5 rounded-lg border border-zinc-800 space-y-4">
+          <div className="retromac-panel p-5 space-y-4">
             <div className="space-y-2">
               <Label>Status</Label>
               <Select value={watch("status")} onValueChange={(v: "Draft" | "Published" | null) => v && setValue("status", v, { shouldDirty: true })}>
-                <SelectTrigger className="bg-zinc-900/50">
+                <SelectTrigger className="bg-white">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -144,19 +144,19 @@ export function QuoteForm({ initialData }: QuoteFormProps) {
 
             <div className="space-y-2">
               <Label htmlFor="slug">Slug / URL Path</Label>
-              <Input id="slug" {...register("slug")} className="bg-zinc-900/50" />
+              <Input id="slug" {...register("slug")} className="bg-white" />
               {errors.slug && <p className="text-sm text-red-500">{errors.slug.message}</p>}
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="author">Author (Watermark)</Label>
-              <Input id="author" {...register("author")} className="bg-zinc-900/50" placeholder="e.g. iqbalabs" />
+              <Input id="author" {...register("author")} className="bg-white" placeholder="e.g. iqbalabs" />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-6 border-t border-zinc-800">
+      <div className="flex items-center justify-between pt-6 border-t border-[#09090B]">
         <Button type="button" variant="destructive" onClick={handleDelete} disabled={!initialData || loading} className={!initialData ? "invisible" : ""}>
           <Trash2 className="h-4 w-4 mr-2" /> Delete
         </Button>

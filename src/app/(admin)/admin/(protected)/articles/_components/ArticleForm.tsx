@@ -116,7 +116,7 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
       <UnsavedChangesWarning isDirty={isDirty} />
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#09090B] pb-4">
         <div className="flex items-center gap-4">
           <Link href="/admin/articles" className={buttonVariants({ variant: "ghost", size: "icon" })}>
             <ArrowLeft className="h-4 w-4" />
@@ -149,7 +149,7 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
       </div>
 
       {serverError && (
-        <div className="p-4 rounded-md bg-red-950 border border-red-900 text-red-400">
+        <div className="p-4 rounded-md bg-red-50 border border-red-600 text-red-700">
           {serverError}
         </div>
       )}
@@ -158,8 +158,8 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
         {/* Main Content Column */}
         <div className="lg:col-span-2 space-y-8">
           
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Content</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Content</h2>
             
             <div className="space-y-2">
               <Label htmlFor="title">Article Title</Label>
@@ -186,7 +186,7 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
 
             <div className="space-y-2">
               <Label htmlFor="content">Structured Content (Markdown compatible)</Label>
-              <div className="p-3 bg-zinc-950 border border-zinc-800 rounded-md text-sm text-zinc-400 mb-2">
+              <div className="p-3 bg-zinc-100 border-2 border-dashed border-[#09090B] text-sm text-zinc-600 mb-2">
                 Use Markdown formatting. H2-H4, paragraphs, lists, `inline code`, code blocks (```language), blockquotes (&gt;), tables, and callouts are supported by the public renderer.
               </div>
               <Textarea 
@@ -199,12 +199,12 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Cover Image</h2>
-            <div className="p-4 bg-zinc-900/50 border border-zinc-800 rounded flex gap-4 items-start text-sm text-zinc-400">
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Cover Image</h2>
+            <div className="p-4 bg-zinc-50 border-2 border-[#09090B] flex gap-4 items-start text-sm text-zinc-600">
               <ImageIcon className="h-5 w-5 mt-0.5 text-zinc-500" />
               <div>
-                <strong className="text-zinc-300 block mb-1">Storage Integration Pending</strong>
+                <strong className="text-[#09090B] block mb-1">Storage Integration Pending</strong>
                 Firebase Storage integration will be added in Batch 29. For now, use absolute URLs to existing hosted images.
               </div>
             </div>
@@ -226,8 +226,8 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
         {/* Sidebar Column */}
         <div className="space-y-8">
           
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Publication</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Publication</h2>
             
             <div className="space-y-2">
               <Label>Status</Label>
@@ -248,7 +248,7 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
             </div>
             
             {watch("status") === "Scheduled" && (
-              <div className="p-3 bg-blue-950/30 border border-blue-900/50 rounded-md text-xs text-blue-400">
+              <div className="p-3 bg-blue-50 border border-[#007BFF] rounded-md text-xs text-[#007BFF]">
                 <strong>Note:</strong> Automated publishing scheduler is not yet active. Setting to "Scheduled" will keep this article hidden from public view until manually changed to "Published" or infrastructure is enabled.
               </div>
             )}
@@ -265,8 +265,8 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Metadata</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Metadata</h2>
             
             <div className="space-y-2">
               <Label htmlFor="category">Category</Label>
@@ -303,8 +303,8 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">Tags</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">Tags</h2>
             <div className="space-y-2">
               {(watch("tags") || []).map((tag, index) => (
                 <div key={index} className="flex items-center gap-2">
@@ -325,8 +325,8 @@ export function ArticleForm({ initialData }: ArticleFormProps) {
             </div>
           </section>
 
-          <section className="space-y-4 bg-zinc-900/30 p-6 rounded-lg border border-zinc-800">
-            <h2 className="text-lg font-semibold border-b border-zinc-800 pb-2">SEO Configuration</h2>
+          <section className="space-y-4 retromac-panel p-6">
+            <h2 className="text-lg font-semibold border-b border-[#09090B] pb-2">SEO Configuration</h2>
             
             <div className="space-y-2">
               <Label htmlFor="seoTitle">Meta Title</Label>

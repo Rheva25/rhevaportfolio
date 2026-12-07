@@ -48,13 +48,13 @@ export function LocalizedField({
               <Textarea
                 {...register(lang === "id" ? idPath : enPath)}
                 placeholder={placeholder}
-                className={`bg-zinc-900/50 resize-y text-sm pr-8 ${rows}`}
+                className={`bg-white resize-y text-sm pr-8 ${rows}`}
               />
             ) : (
               <Input
                 {...register(lang === "id" ? idPath : enPath)}
                 placeholder={placeholder}
-                className="bg-zinc-900/50 pr-8"
+                className="bg-white pr-8"
               />
             )}
           </div>
@@ -79,7 +79,7 @@ export function CommaListInput({
     <Input
       value={text}
       placeholder={placeholder}
-      className="bg-zinc-900/50 h-8 font-mono text-xs"
+      className="bg-white h-8 font-mono text-xs"
       onChange={(e) => {
         setText(e.target.value);
         onChange(
@@ -112,7 +112,7 @@ export function AboutPageTab({ register, control }: { register: Register; contro
       </div>
 
       {/* Header */}
-      <section className="space-y-5 bg-zinc-900/20 p-5 rounded-lg border border-zinc-800">
+      <section className="space-y-5 bg-zinc-50 p-5 rounded-lg border border-[#09090B]">
         <h3 className="font-semibold">1. Header &amp; Intro</h3>
         <LocalizedField register={register} path="aboutPage.profileEyebrow" label="Section Label" placeholder="01 // PERSONAL PROFILE" />
         <div className="space-y-2">
@@ -120,20 +120,20 @@ export function AboutPageTab({ register, control }: { register: Register; contro
           <Input
             id="aboutPage.architecturePrinciple"
             {...register("aboutPage.architecturePrinciple")}
-            className="bg-zinc-900/50"
+            className="bg-white"
             placeholder="Sovereign • Deterministic (leave empty to hide)"
           />
         </div>
       </section>
 
       {/* Capabilities */}
-      <section className="space-y-5 bg-zinc-900/20 p-5 rounded-lg border border-zinc-800">
+      <section className="space-y-5 bg-zinc-50 p-5 rounded-lg border border-[#09090B]">
         <h3 className="font-semibold">2. Core Capabilities</h3>
         <LocalizedField register={register} path="aboutPage.capabilitiesEyebrow" label="Section Label" />
         <LocalizedField register={register} path="aboutPage.capabilitiesTitle" label="Heading" />
         <LocalizedField register={register} path="aboutPage.capabilitiesSubtitle" label="Subheading" multiline />
 
-        <div className="space-y-4 pt-4 border-t border-zinc-800">
+        <div className="space-y-4 pt-4 border-t border-[#09090B]">
           <div className="flex items-center justify-between">
             <Label className="text-base">Capability Cards ({capFields.length})</Label>
             <Button
@@ -149,7 +149,7 @@ export function AboutPageTab({ register, control }: { register: Register; contro
           </div>
 
           {capFields.map((field, index) => (
-            <div key={field.id} className="space-y-4 bg-zinc-900/40 p-4 rounded-md border border-zinc-800">
+            <div key={field.id} className="space-y-4 bg-zinc-50 p-4 rounded-md border border-[#09090B]">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-xs text-zinc-500">CARD #{index + 1}</span>
                 <div className="flex items-center gap-1">
@@ -159,7 +159,7 @@ export function AboutPageTab({ register, control }: { register: Register; contro
                   <Button type="button" variant="ghost" size="icon" className="h-7 w-7" disabled={index === capFields.length - 1} onClick={() => moveCap(index, index + 1)}>
                     <ArrowDown className="h-3.5 w-3.5" />
                   </Button>
-                  <Button type="button" variant="ghost" size="icon" className="h-7 w-7 text-red-400 hover:bg-red-950/30" onClick={() => removeCap(index)}>
+                  <Button type="button" variant="ghost" size="icon" className="h-7 w-7 text-red-700 hover:bg-red-100" onClick={() => removeCap(index)}>
                     <Trash2 className="h-3.5 w-3.5" />
                   </Button>
                 </div>
@@ -173,7 +173,7 @@ export function AboutPageTab({ register, control }: { register: Register; contro
                     name={`aboutPage.capabilities.${index}.icon`}
                     render={({ field: f }) => (
                       <Select value={f.value || "Terminal"} onValueChange={(v) => v && f.onChange(v)}>
-                        <SelectTrigger className="bg-zinc-900/50 h-9">
+                        <SelectTrigger className="bg-white h-9">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -207,7 +207,7 @@ export function AboutPageTab({ register, control }: { register: Register; contro
       </section>
 
       {/* Timeline labels */}
-      <section className="space-y-5 bg-zinc-900/20 p-5 rounded-lg border border-zinc-800">
+      <section className="space-y-5 bg-zinc-50 p-5 rounded-lg border border-[#09090B]">
         <h3 className="font-semibold">3. Career Timeline (section text)</h3>
         <LocalizedField register={register} path="aboutPage.timelineEyebrow" label="Section Label" />
         <LocalizedField register={register} path="aboutPage.timelineTitle" label="Heading" />
@@ -218,7 +218,7 @@ export function AboutPageTab({ register, control }: { register: Register; contro
       </section>
 
       {/* CTA */}
-      <section className="space-y-5 bg-zinc-900/20 p-5 rounded-lg border border-zinc-800">
+      <section className="space-y-5 bg-zinc-50 p-5 rounded-lg border border-[#09090B]">
         <h3 className="font-semibold">4. Call to Action</h3>
         <LocalizedField register={register} path="aboutPage.ctaEyebrow" label="Label" />
         <LocalizedField register={register} path="aboutPage.ctaTitle" label="Heading (empty both = hide section)" />
@@ -226,7 +226,7 @@ export function AboutPageTab({ register, control }: { register: Register; contro
         <LocalizedField register={register} path="aboutPage.ctaButtonLabel" label="Button Text" />
         <div className="space-y-2">
           <Label htmlFor="aboutPage.ctaButtonHref">Button Link</Label>
-          <Input id="aboutPage.ctaButtonHref" {...register("aboutPage.ctaButtonHref")} className="bg-zinc-900/50 font-mono text-sm" placeholder="/contact" />
+          <Input id="aboutPage.ctaButtonHref" {...register("aboutPage.ctaButtonHref")} className="bg-white font-mono text-sm" placeholder="/contact" />
         </div>
       </section>
     </div>

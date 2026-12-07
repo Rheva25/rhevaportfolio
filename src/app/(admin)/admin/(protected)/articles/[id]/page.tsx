@@ -19,9 +19,9 @@ export default async function EditArticlePage({ params }: { params: Promise<{ id
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-center bg-red-950/20 border border-red-900/50 rounded-lg max-w-5xl mx-auto">
-        <h3 className="text-xl font-semibold text-red-400 mb-2">Error Loading Article</h3>
-        <p className="text-red-400/80 max-w-md mx-auto mb-6">
+      <div className="flex flex-col items-center justify-center py-20 text-center bg-red-50 border-2 border-red-600 max-w-5xl mx-auto">
+        <h3 className="text-xl font-semibold text-red-700 mb-2">Error Loading Article</h3>
+        <p className="text-red-700 max-w-md mx-auto mb-6">
           {error}
         </p>
       </div>

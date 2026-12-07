@@ -33,8 +33,8 @@ export default function AdminRootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-screen flex flex-col font-sans antialiased bg-background">
+    <html lang="en" className={`${inter.variable} ${playfair.variable} retromac-admin`}>
+      <body className="min-h-screen flex flex-col font-sans antialiased bg-background text-foreground">
         {children}
       </body>
     </html>
