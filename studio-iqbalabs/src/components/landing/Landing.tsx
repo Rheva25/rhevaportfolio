@@ -36,8 +36,31 @@ export default function Landing({ site, intake, catalog, initialLang = "id" }: {
     document.documentElement.lang = L;
   }, [L]);
 
+  const persistLangCookies = (l: L) => {
+    const domainAttr =
+      typeof window !== "undefined" && window.location.hostname.endsWith("iqbalabs.id")
+        ? "; domain=.iqbalabs.id"
+        : "";
+    document.cookie = `studio-lang=${l}; path=/; max-age=31536000; samesite=lax`;
+    document.cookie = `iqbalabs-lang=${l}; path=/; max-age=31536000; samesite=lax${domainAttr}`;
+  };
+
   useEffect(() => {
     try {
+      const qLang = new URLSearchParams(window.location.search).get("lang");
+      if (qLang === "en" || qLang === "id") {
+        setL(qLang);
+        localStorage.setItem("studio-lang", qLang);
+        persistLangCookies(qLang);
+        return;
+      }
+      const sharedMatch = document.cookie.match(/(?:^|;\s*)iqbalabs-lang=(en|id)/);
+      if (sharedMatch) {
+        const shared = sharedMatch[1] as L;
+        setL(shared);
+        localStorage.setItem("studio-lang", shared);
+        return;
+      }
       const saved = localStorage.getItem("studio-lang");
       if (saved === "en" || saved === "id") setL(saved);
     } catch {}
@@ -48,7 +71,7 @@ export default function Landing({ site, intake, catalog, initialLang = "id" }: {
     try {
       localStorage.setItem("studio-lang", l);
     } catch {}
-    document.cookie = `studio-lang=${l}; path=/; max-age=31536000; samesite=lax`;
+    persistLangCookies(l);
   };
 
   const toDetail = () => {

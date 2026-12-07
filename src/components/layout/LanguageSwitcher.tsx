@@ -1,12 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { i18n } from "@/i18n/config";
+
+function setSharedLangCookie(locale: string) {
+  if (typeof window === "undefined") return;
+  const domainAttr = window.location.hostname.endsWith("iqbalabs.id")
+    ? "; domain=.iqbalabs.id"
+    : "";
+  document.cookie = `iqbalabs-lang=${locale}; path=/; max-age=31536000; samesite=lax${domainAttr}`;
+}
 
 export function LanguageSwitcher({ currentLocale }: { currentLocale: string }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
+  useEffect(() => {
+    if (currentLocale === "id" || currentLocale === "en") {
+      setSharedLangCookie(currentLocale);
+    }
+  }, [currentLocale]);
 
   const getTargetUrl = (targetLocale: string) => {
     if (!pathname) return `/${targetLocale}`;

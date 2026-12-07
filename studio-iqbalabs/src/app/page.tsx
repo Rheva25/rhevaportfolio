@@ -31,7 +31,10 @@ export default async function Home({
   }
   const sp = searchParams ? await searchParams : undefined;
   const qLang = sp?.lang === "en" || sp?.lang === "id" ? sp.lang : undefined;
-  const c = (await cookies()).get("studio-lang")?.value;
-  const initialLang = qLang ?? (c === "en" ? "en" : "id");
+  const jar = await cookies();
+  const sharedLang = jar.get("iqbalabs-lang")?.value;
+  const studioLang = jar.get("studio-lang")?.value;
+  const resolved = qLang ?? (sharedLang === "en" || sharedLang === "id" ? sharedLang : undefined) ?? (studioLang === "en" || studioLang === "id" ? studioLang : undefined);
+  const initialLang = resolved ?? "id";
   return <Landing site={site} intake={intake} catalog={catalog} initialLang={initialLang} />;
 }
