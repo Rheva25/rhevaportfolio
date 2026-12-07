@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from "@/components/ui/sheet";
-import { Menu, User } from "lucide-react";
+import { Menu, User, ArrowUpRight } from "lucide-react";
 import { getPublicSiteSettings } from "@/lib/repositories/settingsPublic";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SiteSwitcher } from "./SiteSwitcher";
 
 import { getDictionary } from "@/i18n/getDictionary";
 import { Locale } from "@/i18n/config";
@@ -43,8 +44,10 @@ export async function Header({ locale }: { locale: Locale }) {
               alt={siteName}
               className="h-9 md:h-10 w-auto object-contain"
             />
-            <span className="hidden md:inline-flex bg-muted px-2 py-0.5 rounded-full text-muted-foreground text-xs font-medium font-mono">v1.0.0</span>
           </Link>
+          <div className="hidden lg:block">
+            <SiteSwitcher locale={locale} active="portfolio" />
+          </div>
         </div>
         <nav className="hidden md:flex items-center gap-7">
           <Link href={`/${locale}`} className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-5">
@@ -60,9 +63,15 @@ export async function Header({ locale }: { locale: Locale }) {
           <div className="hidden sm:block">
             <LanguageSwitcher currentLocale={locale} />
           </div>
-          <Link href={`/${locale}/contact`} className={buttonVariants({ variant: "outline", className: "hidden lg:inline-flex font-mono" })}>
-            Let&apos;s Talk
-          </Link>
+          <a
+            href={`https://studio.iqbalabs.id/?lang=${locale}#mulai`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: "outline", className: "hidden lg:inline-flex items-center gap-1.5 font-mono" })}
+          >
+            <span>{locale === "id" ? "Buat Website" : "Start a Project"}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#007BFF]" />
+          </a>
           <div className="hidden md:flex w-8 h-8 rounded-full bg-primary items-center justify-center">
             <User className="text-primary-foreground h-4 w-4" />
           </div>
@@ -75,8 +84,9 @@ export async function Header({ locale }: { locale: Locale }) {
               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               <SheetDescription className="sr-only">Mobile navigation links</SheetDescription>
               
-              {/* Mobile Language Switcher */}
-              <div className="flex justify-start">
+              {/* Mobile Site & Language Switcher */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <SiteSwitcher locale={locale} active="portfolio" />
                 <LanguageSwitcher currentLocale={locale} />
               </div>
               
@@ -90,9 +100,15 @@ export async function Header({ locale }: { locale: Locale }) {
                   </Link>
                 ))}
               </nav>
-              <Link href={`/${locale}/contact`} className={buttonVariants({ size: "lg", className: "w-full mt-auto font-mono" })}>
-                Let&apos;s Talk
-              </Link>
+              <a
+                href={`https://studio.iqbalabs.id/?lang=${locale}#mulai`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ size: "lg", className: "w-full mt-auto font-mono flex items-center justify-center gap-2" })}
+              >
+                <span>{locale === "id" ? "Buat Website di Studio" : "Start a Project in Studio"}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </SheetContent>
           </Sheet>
         </div>

@@ -348,6 +348,12 @@
   .hd4-lang{display:flex;gap:2px}
   .hd4-lang button{min-width:44px;height:44px;border-radius:8px;border:0;background:none;cursor:pointer;font-weight:700;color:var(--sub)}
   .hd4-lang button[aria-pressed="true"]{background:var(--mark);color:var(--ink)}
+  .hd4-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1.5px solid var(--pencil);background:var(--paper2,rgba(0,0,0,.04))}
+  .hd4-switch a,.hd4-switch span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:.75rem;font-weight:700;line-height:1;text-decoration:none}
+  .hd4-switch a{color:var(--sub);transition:color .15s ease}
+  .hd4-switch a:hover{color:var(--ink)}
+  .hd4-switch span[aria-current="page"]{background:var(--ink);color:var(--paper);user-select:none}
+  .hd4-switch-dot{width:6px;height:6px;border-radius:999px;background:#007BFF;display:inline-block}
 
   /* Kotak ide: kertas bergaris dengan margin merah, ditempel selotip */
   .idea{padding:56px 0 88px}

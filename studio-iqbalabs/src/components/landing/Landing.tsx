@@ -80,6 +80,13 @@ export default function Landing({ site, intake, catalog, initialLang = "id" }: {
             {tiers.length ? <a href="#biaya">{d.navP}</a> : null}
             <a href="#tanya">{d.navTanya}</a>
           </nav>
+          <div className="hd4-switch" role="group" aria-label="Switch site between Portfolio and Studio">
+            <a href={`https://iqbalabs.id/${L}`}>Portfolio</a>
+            <span aria-current="page">
+              <i className="hd4-switch-dot" aria-hidden="true" />
+              Studio
+            </span>
+          </div>
           <div className="hd4-lang" role="group" aria-label="Bahasa / Language">
             {(["id", "en"] as L[]).map((l) => (
               <button key={l} type="button" aria-pressed={L === l} onClick={() => pick(l)}>

@@ -13,7 +13,11 @@ export const maxDuration = 300;
 // Nomor WhatsApp dan kisaran biaya diatur dari dashboard, jadi halaman dibaca ulang tiap dibuka.
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
+export default async function Home({
+  searchParams,
+}: {
+  searchParams?: Promise<{ lang?: string }>;
+}) {
   let site: SiteSettings = withDefaults(undefined).site;
   let intake: IntakeSettings = withDefaults(undefined).intake;
   let catalog: Catalog = resolveCatalog(undefined);
@@ -25,6 +29,9 @@ export default async function Home() {
   } catch {
     // Kalau penyimpanan belum siap, landing tetap tampil tanpa bagian yang diatur dari dashboard.
   }
+  const sp = searchParams ? await searchParams : undefined;
+  const qLang = sp?.lang === "en" || sp?.lang === "id" ? sp.lang : undefined;
   const c = (await cookies()).get("studio-lang")?.value;
-  return <Landing site={site} intake={intake} catalog={catalog} initialLang={c === "en" ? "en" : "id"} />;
+  const initialLang = qLang ?? (c === "en" ? "en" : "id");
+  return <Landing site={site} intake={intake} catalog={catalog} initialLang={initialLang} />;
 }

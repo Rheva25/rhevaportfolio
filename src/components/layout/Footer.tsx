@@ -50,6 +50,14 @@ export async function Footer({ locale }: { locale: Locale }) {
           {links.map(link => (
             <Link key={link.href} href={link.href} className="hover:text-foreground transition-colors">{link.name}</Link>
           ))}
+          <a
+            href={`https://studio.iqbalabs.id/?lang=${locale}#mulai`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-foreground transition-colors font-medium text-foreground/90"
+          >
+            Studio ↗
+          </a>
           {socials.map(social => (
             <a key={social.platform} href={social.url} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors capitalize">
               {social.platform}
