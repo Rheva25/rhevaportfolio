@@ -3,20 +3,34 @@ import { productsAdminRepository } from "@/lib/repositories/productsAdmin";
 import { articlesAdminRepository } from "@/lib/repositories/articlesAdmin";
 import { inquiriesAdminRepository } from "@/lib/repositories/inquiriesAdmin";
 import { devlogsAdminRepository } from "@/lib/repositories/devlogsAdmin";
-import { FolderGit2, AppWindow, FileText, MessageSquare, AlertTriangle, BookOpen, Plus, Settings, ArrowUpRight } from "lucide-react";
+import {
+  FolderGit2,
+  AppWindow,
+  MessageSquare,
+  AlertTriangle,
+  BookOpen,
+  Plus,
+} from "lucide-react";
 import Link from "next/link";
 import { Project } from "@/lib/validations/project";
 import { Inquiry } from "@/lib/validations/inquiry";
 import { DevlogEntry } from "@/lib/validations/devlog";
+import { QuickCommandWindow } from "@/components/layout/QuickCommandWindow";
 
 function formatDistanceToNow(date: Date) {
   const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-  const daysDifference = Math.round((date.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-  
+  const daysDifference = Math.round(
+    (date.getTime() - Date.now()) / (1000 * 60 * 60 * 24)
+  );
+
   if (Math.abs(daysDifference) < 1) {
-    const hoursDifference = Math.round((date.getTime() - Date.now()) / (1000 * 60 * 60));
+    const hoursDifference = Math.round(
+      (date.getTime() - Date.now()) / (1000 * 60 * 60)
+    );
     if (Math.abs(hoursDifference) < 1) {
-      const minutesDifference = Math.round((date.getTime() - Date.now()) / (1000 * 60));
+      const minutesDifference = Math.round(
+        (date.getTime() - Date.now()) / (1000 * 60)
+      );
       return rtf.format(minutesDifference, "minute");
     }
     return rtf.format(hoursDifference, "hour");
@@ -53,11 +67,11 @@ export default async function AdminDashboardPage() {
     stats.products = products.length;
     stats.articles = articles.length;
     stats.devlogs = devlogs.length;
-    stats.newInquiries = inquiries.filter(i => i.status === "New").length;
+    stats.newInquiries = inquiries.filter((i) => i.status === "New").length;
 
     recentInquiries = inquiries.slice(0, 5);
     recentProjects = projects.slice(0, 5);
-    recentDevlogs = devlogs.slice(0, 4);
+    recentDevlogs = devlogs.slice(0, 5);
   } catch (e: unknown) {
     console.error("Dashboard error:", e);
     isFirebaseConfigured = false;
@@ -66,236 +80,280 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Studio Header + Quick Actions */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-border">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-muted-foreground">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#007BFF]" />
-            <span>iqbalabs.id · Studio Overview</span>
+      {/* Control Room Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-dashed border-[#09090B]">
+        <div>
+          <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#007BFF]">
+            BUILD • EXPERIMENT • SHARE
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-          <p className="text-sm text-muted-foreground">
-            Manage builds, experiments, and Devlog: Unspoken entries.
-          </p>
+          <h1 className="text-3xl font-black uppercase tracking-tight text-[#09090B] mt-0.5">
+            Control Room
+          </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/admin/projects/new"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-medium hover:opacity-90 transition-opacity"
-          >
-            <Plus className="h-3.5 w-3.5 text-[#007BFF]" />
-            <span>New Project</span>
-          </Link>
+        <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/admin/devlogs/new"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border bg-card text-xs font-medium hover:bg-muted transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#007BFF] text-white font-mono text-xs font-black uppercase retromac-btn"
           >
-            <BookOpen className="h-3.5 w-3.5" />
+            <Plus className="h-3.5 w-3.5" />
             <span>New Devlog</span>
           </Link>
           <Link
-            href="/admin/articles/new"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border bg-card text-xs font-medium hover:bg-muted transition-colors"
+            href="/admin/projects/new"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-[#09090B] font-mono text-xs font-black uppercase retromac-btn"
           >
-            <FileText className="h-3.5 w-3.5" />
-            <span>New Article</span>
+            <Plus className="h-3.5 w-3.5" />
+            <span>New Project</span>
           </Link>
           <Link
-            href="/admin/settings"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border bg-card text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            href="/admin/articles/new"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-[#09090B] font-mono text-xs font-black uppercase retromac-btn"
           >
-            <Settings className="h-3.5 w-3.5" />
-            <span>Settings</span>
+            <Plus className="h-3.5 w-3.5" />
+            <span>New Article</span>
           </Link>
         </div>
       </div>
-      
+
       {!isFirebaseConfigured ? (
-        <div className="p-6 bg-red-950/20 border border-red-900/50 rounded-xl flex items-start gap-4">
-          <AlertTriangle className="h-6 w-6 text-red-500 shrink-0" />
+        <div className="p-5 bg-red-50 border-2 border-red-600 flex items-start gap-4">
+          <AlertTriangle className="h-6 w-6 text-red-600 shrink-0" />
           <div>
-            <h3 className="text-lg font-semibold text-red-500 mb-2">Firebase is Not Fully Configured</h3>
-            <p className="text-muted-foreground mb-4">
-              The application failed to connect to Firestore. Ensure that the Service Account key is configured in the environment variables and the database is accessible.
+            <h3 className="text-base font-black uppercase text-red-700 mb-1">
+              Firebase Not Configured
+            </h3>
+            <p className="text-xs text-red-900/80 mb-3">
+              Ensure Service Account credentials are set in environment variables.
             </p>
-            <div className="p-4 bg-black/50 font-mono text-xs text-red-400 rounded overflow-auto">
+            <div className="p-3 bg-[#09090B] font-mono text-xs text-red-400 overflow-auto">
               {errorMsg}
             </div>
           </div>
         </div>
       ) : (
         <>
-          {/* Stats Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link href="/admin/projects" className="group p-5 rounded-xl border border-border bg-card hover:border-foreground/25 transition-all flex flex-col justify-between gap-4">
-              <div className="flex items-center justify-between text-muted-foreground font-mono text-[11px] uppercase tracking-wider">
-                <span className="flex items-center gap-2">
+          {/* Zine Stamp Stats + Interactive QUICK_CMD Window */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+            <div className="xl:col-span-7 grid grid-cols-2 gap-4">
+              <Link
+                href="/admin/projects"
+                className="group border-2 border-[#09090B] p-4 bg-zinc-50 hover:bg-[#09090B] hover:text-white transition-colors flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider">
+                  <span>01 / PROJECTS</span>
                   <FolderGit2 className="h-4 w-4 text-[#007BFF]" />
-                  Projects
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-bold tracking-tight">{stats.projects}</span>
-                <span className="text-xs text-muted-foreground">Builds</span>
-              </div>
-            </Link>
+                </div>
+                <div className="mt-4 flex items-baseline justify-between">
+                  <span className="text-4xl font-black font-mono">
+                    {String(stats.projects).padStart(2, "0")}
+                  </span>
+                  <span className="font-mono text-[10px] opacity-70">OPEN ↗</span>
+                </div>
+              </Link>
 
-            <Link href="/admin/apps" className="group p-5 rounded-xl border border-border bg-card hover:border-foreground/25 transition-all flex flex-col justify-between gap-4">
-              <div className="flex items-center justify-between text-muted-foreground font-mono text-[11px] uppercase tracking-wider">
-                <span className="flex items-center gap-2">
+              <Link
+                href="/admin/apps"
+                className="group border-2 border-[#09090B] p-4 bg-zinc-50 hover:bg-[#09090B] hover:text-white transition-colors flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider">
+                  <span>02 / APPS</span>
                   <AppWindow className="h-4 w-4 text-[#007BFF]" />
-                  Apps &amp; Tools
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-bold tracking-tight">{stats.products}</span>
-                <span className="text-xs text-muted-foreground">Experiments</span>
-              </div>
-            </Link>
+                </div>
+                <div className="mt-4 flex items-baseline justify-between">
+                  <span className="text-4xl font-black font-mono">
+                    {String(stats.products).padStart(2, "0")}
+                  </span>
+                  <span className="font-mono text-[10px] opacity-70">OPEN ↗</span>
+                </div>
+              </Link>
 
-            <Link href="/admin/devlogs" className="group p-5 rounded-xl border border-border bg-card hover:border-foreground/25 transition-all flex flex-col justify-between gap-4">
-              <div className="flex items-center justify-between text-muted-foreground font-mono text-[11px] uppercase tracking-wider">
-                <span className="flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-[#007BFF]" />
-                  Writing
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </div>
-              <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-bold tracking-tight">{stats.devlogs + stats.articles}</span>
-                <span className="text-xs font-mono text-muted-foreground">{stats.devlogs} devlogs · {stats.articles} articles</span>
-              </div>
-            </Link>
+              <Link
+                href="/admin/devlogs"
+                className="group border-2 border-[#09090B] p-4 bg-[#F5F1E8] text-[#24221F] hover:bg-[#09090B] hover:text-white transition-colors flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider">
+                  <span>03 / WRITING</span>
+                  <BookOpen className="h-4 w-4" />
+                </div>
+                <div className="mt-4 flex items-baseline justify-between">
+                  <span className="text-4xl font-black font-mono">
+                    {String(stats.devlogs + stats.articles).padStart(2, "0")}
+                  </span>
+                  <span className="font-mono text-[10px] opacity-75">
+                    {stats.devlogs}D · {stats.articles}A
+                  </span>
+                </div>
+              </Link>
 
-            <Link href="/admin/inquiries" className="group p-5 rounded-xl border border-border bg-card hover:border-foreground/25 transition-all flex flex-col justify-between gap-4 relative overflow-hidden">
-              <div className="flex items-center justify-between text-muted-foreground font-mono text-[11px] uppercase tracking-wider relative z-10">
-                <span className="flex items-center gap-2">
-                  <MessageSquare className="h-4 w-4 text-[#007BFF]" />
-                  New Inquiries
-                </span>
-                {stats.newInquiries > 0 && (
-                  <span className="w-2 h-2 rounded-full bg-[#007BFF]" />
-                )}
-              </div>
-              <div className="flex items-baseline justify-between relative z-10">
-                <span className="text-3xl font-bold tracking-tight">{stats.newInquiries}</span>
-                <span className="text-xs text-muted-foreground">Unread</span>
-              </div>
-              {stats.newInquiries > 0 && (
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#007BFF]/10 rounded-full blur-2xl -mr-8 -mt-8 pointer-events-none" />
-              )}
-            </Link>
+              <Link
+                href="/admin/inquiries"
+                className={`group border-2 border-[#09090B] p-4 transition-colors flex flex-col justify-between ${
+                  stats.newInquiries > 0
+                    ? "bg-[#007BFF] text-white hover:bg-[#09090B]"
+                    : "bg-zinc-50 hover:bg-[#09090B] hover:text-white"
+                }`}
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider">
+                  <span>04 / INQUIRIES</span>
+                  <MessageSquare className="h-4 w-4" />
+                </div>
+                <div className="mt-4 flex items-baseline justify-between">
+                  <span className="text-4xl font-black font-mono">
+                    {String(stats.newInquiries).padStart(2, "0")}
+                    {stats.newInquiries > 0 ? "!" : ""}
+                  </span>
+                  <span className="font-mono text-[10px] opacity-80">UNREAD</span>
+                </div>
+              </Link>
+            </div>
+
+            <div className="xl:col-span-5">
+              <QuickCommandWindow
+                unreadInquiries={stats.newInquiries}
+                totalDevlogs={stats.devlogs}
+                totalProjects={stats.projects}
+              />
+            </div>
           </div>
 
+          {/* Classic Finder Directory Lists */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Recent Inquiries */}
-            <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden flex flex-col">
-              <div className="p-6 border-b border-border flex items-center justify-between">
-                <h3 className="font-semibold">Recent Inquiries</h3>
-                <Link href="/admin/inquiries" className="text-xs text-primary hover:underline">View All</Link>
+            {/* Devlog: Unspoken Directory */}
+            <div className="border-2 border-[#09090B] bg-[#F5F1E8]/50 flex flex-col">
+              <div className="px-4 py-2.5 border-b-2 border-[#09090B] bg-[#F5F1E8] flex items-center justify-between">
+                <span className="font-mono text-xs font-black uppercase">
+                  DEVLOG_UNSPOKEN/
+                </span>
+                <Link
+                  href="/admin/devlogs"
+                  className="font-mono text-[10px] font-bold underline hover:text-[#007BFF]"
+                >
+                  VIEW ALL
+                </Link>
               </div>
-              <div className="flex-1">
-                {recentInquiries.length === 0 ? (
-                  <div className="p-8 text-center text-muted-foreground text-sm">
-                    No inquiries found.
+              <div className="divide-y-2 divide-[#09090B] flex-1">
+                {recentDevlogs.length === 0 ? (
+                  <div className="p-6 text-center font-mono text-xs text-zinc-500">
+                    [EMPTY DIRECTORY]
                   </div>
                 ) : (
-                  <div className="divide-y divide-border">
-                    {recentInquiries.map((inq) => (
-                      <Link 
-                        key={inq.id} 
-                        href={`/admin/inquiries/${inq.id}`}
-                        className="p-4 flex flex-col gap-1 hover:bg-muted/50 transition-colors block"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-medium text-sm">{inq.name}</span>
-                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
-                            inq.status === 'New' ? 'bg-blue-500/10 text-blue-500' : 'bg-muted text-muted-foreground'
-                          }`}>
-                            {inq.status}
-                          </span>
+                  recentDevlogs.map((d) => (
+                    <Link
+                      key={d.id}
+                      href={`/admin/devlogs/${d.id}`}
+                      className="p-3.5 flex items-center justify-between gap-2 hover:bg-[#09090B] hover:text-white transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-bold text-xs truncate">{d.title}</div>
+                        <div className="font-mono text-[10px] opacity-60 truncate">
+                          {d.category}
                         </div>
-                        <div className="text-xs text-muted-foreground truncate">{inq.inquiryType}</div>
-                        {!!inq.createdAt && (
-                          <div className="text-[10px] text-muted-foreground/50 mt-1">
-                            {formatDistanceToNow(new Date((inq.createdAt as { _seconds?: number })?._seconds ? (inq.createdAt as { _seconds: number })._seconds * 1000 : (inq.createdAt as string | number)))} ago
-                          </div>
-                        )}
-                      </Link>
-                    ))}
-                  </div>
+                      </div>
+                      <span className="font-mono text-[10px] uppercase border border-current px-1.5 py-0.5 shrink-0">
+                        {d.status}
+                      </span>
+                    </Link>
+                  ))
                 )}
               </div>
             </div>
 
-            {/* Recent Projects */}
-            <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden flex flex-col">
-              <div className="p-6 border-b border-border flex items-center justify-between">
-                <h3 className="font-semibold">Recent Projects</h3>
-                <Link href="/admin/projects" className="text-xs text-primary hover:underline">View All</Link>
+            {/* Projects Directory */}
+            <div className="border-2 border-[#09090B] bg-white flex flex-col">
+              <div className="px-4 py-2.5 border-b-2 border-[#09090B] bg-zinc-100 flex items-center justify-between">
+                <span className="font-mono text-xs font-black uppercase">
+                  PROJECTS/
+                </span>
+                <Link
+                  href="/admin/projects"
+                  className="font-mono text-[10px] font-bold underline hover:text-[#007BFF]"
+                >
+                  VIEW ALL
+                </Link>
               </div>
-              <div className="flex-1">
+              <div className="divide-y-2 divide-[#09090B] flex-1">
                 {recentProjects.length === 0 ? (
-                  <div className="p-8 text-center text-muted-foreground text-sm">
-                    No projects found.
+                  <div className="p-6 text-center font-mono text-xs text-zinc-500">
+                    [EMPTY DIRECTORY]
                   </div>
                 ) : (
-                  <div className="divide-y divide-border">
-                    {recentProjects.map((p) => (
-                      <Link 
-                        key={p.id} 
-                        href={`/admin/projects/${p.id}`}
-                        className="p-4 flex items-center justify-between hover:bg-muted/50 transition-colors block"
-                      >
-                        <div className="flex flex-col gap-1">
-                          <span className="font-medium text-sm">{(p.title as {id?: string})?.id || ""}</span>
-                          <span className="text-xs text-muted-foreground truncate max-w-[200px]">{p.category}</span>
+                  recentProjects.map((p) => (
+                    <Link
+                      key={p.id}
+                      href={`/admin/projects/${p.id}`}
+                      className="p-3.5 flex items-center justify-between gap-2 hover:bg-[#09090B] hover:text-white transition-colors"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-bold text-xs truncate">
+                          {(p.title as { id?: string })?.id || ""}
                         </div>
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono ${
-                          p.visibility === 'Published' ? 'bg-green-500/10 text-green-500' : 'bg-muted text-muted-foreground'
-                        }`}>
-                          {p.visibility}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
+                        <div className="font-mono text-[10px] opacity-60 truncate">
+                          {p.category}
+                        </div>
+                      </div>
+                      <span className="font-mono text-[10px] uppercase border border-current px-1.5 py-0.5 shrink-0">
+                        {p.visibility}
+                      </span>
+                    </Link>
+                  ))
                 )}
               </div>
             </div>
-            {/* Recent Devlogs */}
-            <div className="rounded-xl border border-border bg-card shadow-sm overflow-hidden flex flex-col">
-              <div className="p-5 border-b border-border flex items-center justify-between">
-                <h3 className="font-semibold text-sm">Devlog: Unspoken</h3>
-                <Link href="/admin/devlogs" className="text-xs text-[#007BFF] hover:underline">View All</Link>
+
+            {/* Inquiries Directory */}
+            <div className="border-2 border-[#09090B] bg-white flex flex-col">
+              <div className="px-4 py-2.5 border-b-2 border-[#09090B] bg-zinc-100 flex items-center justify-between">
+                <span className="font-mono text-xs font-black uppercase">
+                  INBOX_INQUIRIES/
+                </span>
+                <Link
+                  href="/admin/inquiries"
+                  className="font-mono text-[10px] font-bold underline hover:text-[#007BFF]"
+                >
+                  VIEW ALL
+                </Link>
               </div>
-              <div className="flex-1">
-                {recentDevlogs.length === 0 ? (
-                  <div className="p-8 text-center text-muted-foreground text-sm">
-                    No devlogs found.
+              <div className="divide-y-2 divide-[#09090B] flex-1">
+                {recentInquiries.length === 0 ? (
+                  <div className="p-6 text-center font-mono text-xs text-zinc-500">
+                    [NO MESSAGES]
                   </div>
                 ) : (
-                  <div className="divide-y divide-border">
-                    {recentDevlogs.map((d) => (
-                      <Link
-                        key={d.id}
-                        href={`/admin/devlogs/${d.id}`}
-                        className="p-4 flex items-center justify-between hover:bg-muted/50 transition-colors block"
-                      >
-                        <div className="flex flex-col gap-1 min-w-0 pr-3">
-                          <span className="font-medium text-sm truncate">{d.title}</span>
-                          <span className="text-xs text-muted-foreground truncate">{d.category}</span>
-                        </div>
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono shrink-0 ${
-                          d.status === 'published' ? 'bg-emerald-500/10 text-emerald-500' : 'bg-muted text-muted-foreground'
-                        }`}>
-                          {d.status}
+                  recentInquiries.map((inq) => (
+                    <Link
+                      key={inq.id}
+                      href={`/admin/inquiries/${inq.id}`}
+                      className="p-3.5 flex flex-col gap-1 hover:bg-[#09090B] hover:text-white transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-xs truncate">{inq.name}</span>
+                        <span
+                          className={`font-mono text-[10px] uppercase px-1.5 py-0.5 border shrink-0 ${
+                            inq.status === "New"
+                              ? "bg-[#007BFF] text-white border-[#09090B]"
+                              : "border-current"
+                          }`}
+                        >
+                          {inq.status}
                         </span>
-                      </Link>
-                    ))}
-                  </div>
+                      </div>
+                      <div className="flex items-center justify-between font-mono text-[10px] opacity-65">
+                        <span className="truncate">{inq.inquiryType}</span>
+                        {!!inq.createdAt && (
+                          <span className="shrink-0 ml-2">
+                            {formatDistanceToNow(
+                              new Date(
+                                (inq.createdAt as { _seconds?: number })?._seconds
+                                  ? (inq.createdAt as { _seconds: number })._seconds * 1000
+                                  : (inq.createdAt as string | number)
+                              )
+                            )}
+                          </span>
+                        )}
+                      </div>
+                    </Link>
+                  ))
                 )}
               </div>
             </div>

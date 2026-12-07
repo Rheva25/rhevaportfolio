@@ -1,0 +1,44 @@
+/* Retro-Mac System 7 x Zine OS styling — scoped strictly to /admin */
+
+.retromac-desktop {
+  background-color: #efefef;
+  background-image: radial-gradient(rgba(9, 9, 11, 0.28) 0.8px, transparent 0.8px);
+  background-size: 10px 10px;
+}
+
+.retromac-stripes {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #09090b 0px,
+    #09090b 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.retromac-window {
+  background-color: #ffffff;
+  border: 2px solid #09090b;
+  box-shadow: 6px 6px 0px #09090b;
+}
+
+.retromac-window-blue {
+  border: 2px solid #09090b;
+  box-shadow: 6px 6px 0px #007bff;
+}
+
+.retromac-btn {
+  border: 2px solid #09090b;
+  box-shadow: 3px 3px 0px #09090b;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.retromac-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #09090b;
+}
+
+.retromac-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #09090b;
+}
